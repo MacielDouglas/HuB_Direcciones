@@ -1,231 +1,303 @@
 ---
 name: Direcciones_V3
-description: Plataforma mobile-first multi-tenant de gerenciamento de endereços para congregações. Redesign com acento laranja #ff6828 e suporte i18n pt/es.
+description: Design system mobile-first e PWA para gerenciamento de endereços em congregações. Acento único #ff6828, fundos claros e escuros neutros, tipografia Atkinson Hyperlegible Next, WCAG 2.2 AA, suporte pt-BR e es.
 colors:
   brand: "#ff6828"
-  brand-foreground: "#2a1405"
-  brand-muted: "#8a6a55"
-  meeting: "#1c69d4"
-  meeting-text-dark: "#7ab5f0"
-  background-light: "#faf8f5"
-  background-dark: "#161310"
-  surface-elevated-light: "#ffffff"
-  surface-elevated-dark: "#1d1a16"
-  surface-subtle-light: "#e8e3db"
-  surface-subtle-dark: "#23201b"
-  border-light: "#e5ded3"
-  border-dark: "rgb(255 255 255 / 0.12)"
-  map-default: "#ef4444"
-  map-selected: "#3b82f6"
-  map-confirmed: "#22c55e"
-  map-suggested: "#eab308"
-  map-cancelled: "#9ca3af"
+  brand-on: "#000000"
+  background-light: "#ffffff"
+  background-dark: "#000000"
+  surface-light: "#f4f4f4"
+  surface-dark: "#111111"
+  surface-raised-light: "#ffffff"
+  surface-raised-dark: "#1a1a1a"
+  text-light: "#000000"
+  text-muted-light: "#595959"
+  text-dark: "#ffffff"
+  text-muted-dark: "#a6a6a6"
+  input-border-light: "#767676"
+  input-border-dark: "#8c8c8c"
+  focus-light: "#000000"
+  focus-dark: "#ff6828"
 typography:
   display:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 600
-    lineHeight: 1.1
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontSize: "2.5rem"
+    fontWeight: 800
+    lineHeight: 1.15
   title:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "1.5rem"
-    fontWeight: 600
+    fontWeight: 700
     lineHeight: 1.25
+  heading:
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.3
   body:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
     fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.3
+  caption:
+    fontFamily: "Atkinson Hyperlegible Next, system-ui, sans-serif"
+    fontSize: "0.75rem"
     fontWeight: 500
-    lineHeight: 1
-  micro:
-    fontFamily: "Outfit, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.625rem"
-    fontWeight: 500
-    lineHeight: 1.333
+    lineHeight: 1.4
   mono:
-    fontFamily: "Inconsolata, ui-monospace, monospace"
-    fontSize: "1rem"
+    fontFamily: "Atkinson Hyperlegible Mono, ui-monospace, monospace"
+    fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
 rounded:
-  md: "0.625rem"
-  lg: "0.75rem"
-  xl: "1rem"
-  2xl: "1.25rem"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
+  sheet: "28px"
   full: "9999px"
 spacing:
+  xs: "4px"
   sm: "8px"
   md: "16px"
   lg: "24px"
-  xl: "40px"
+  xl: "32px"
+  2xl: "48px"
 components:
   button-primary:
     backgroundColor: "{colors.brand}"
-    textColor: "{colors.brand-foreground}"
+    textColor: "{colors.brand-on}"
+    typography: "{typography.label}"
     rounded: "{rounded.md}"
-    padding: "8px 16px"
-  button-destructive:
-    backgroundColor: "#d93535"
-    textColor: "#ffffff"
+    height: "52px"
+    padding: "12px 20px"
+  button-secondary:
+    backgroundColor: "{colors.background-light}"
+    textColor: "{colors.text-light}"
     rounded: "{rounded.md}"
-    padding: "8px 16px"
+    height: "52px"
+    padding: "12px 20px"
   input-default:
-    backgroundColor: "transparent"
-    textColor: "{colors.brand-foreground}"
+    backgroundColor: "{colors.background-light}"
+    textColor: "{colors.text-light}"
+    typography: "{typography.body}"
     rounded: "{rounded.md}"
-    padding: "8px 12px"
-  chip-status:
-    backgroundColor: "#eee9e1"
-    rounded: "{rounded.full}"
-    padding: "2px 10px"
+    height: "52px"
+    padding: "12px 16px"
   card-surface:
-    backgroundColor: "{colors.surface-elevated-light}"
-    rounded: "{rounded.xl}"
+    backgroundColor: "{colors.surface-raised-light}"
+    textColor: "{colors.text-light}"
+    rounded: "{rounded.lg}"
     padding: "16px"
-  card-surface-dark:
-    backgroundColor: "{colors.surface-elevated-dark}"
-    rounded: "{rounded.xl}"
-    padding: "16px"
+  tab-bar:
+    backgroundColor: "{colors.background-light}"
+    textColor: "{colors.text-light}"
+    height: "64px"
 ---
 
 # Design System: Direcciones_V3
 
-> **STATUS:** redesign concluído. Este documento descreve o **novo** mundo visual — paleta centrada em `#ff6828`, tema claro/escuro com neutros quentes e suporte i18n pt/es. Referências históricas ao sistema incumbente foram removidas.
-
 ## Overview
 
-App **mobile-first** com estética de banco digital moderno (referência Nubank): superfícies planas e limpas, acento laranja vibrante como ação primária, muita respiração e tipografia clara (referência estapar.com.br). O alvo base é ~420 dpi (iPhone, Moto G, Galaxy S), com escalada confortável até desktop full-HD via breakpoints progressivos.
+O Direcciones_V3 é um app **mobile-first**, instalável como PWA, que deve parecer um aplicativo nativo. A direção visual é editorial e utilitária: títulos grandes e fortes, espaço generoso, contraste alto e **um único acento, `#ff6828`**, usado apenas onde o usuário precisa agir ou saber onde está.
 
-O laranja `#ff6828` é a cor de marca e de **ação primária** (botões principais, tab ativa, dia de hoje, badge do tipo). O tema claro usa fundo off-white quente (`#faf8f5`) e o escuro um quase-preto quente (`#161310`). Toda a UI é bilíngue (pt-BR / es) via dicionários em `lib/i18n`.
+O fundo claro é branco (`#ffffff`) e o escuro é preto (`#000000`). A hierarquia vem de tamanho, peso e espaço, não de cores extras. O objetivo é que qualquer pessoa, inclusive quem tem pouca familiaridade com tecnologia ou baixa visão, entenda a tela em poucos segundos.
 
-**Key Characteristics:**
-- Acento laranja `#ff6828` como cor de ação, não de decoração — mas pintado com confiança nos pontos de conversão (botões, tab ativa, toggle).
-- Neutros quentes (off-white / quase-preto), nunca cinza-azulado frio.
-- Cards `rounded-2xl` com borda quente e `shadow-xs`; radius base `0.875rem`.
-- Header claro com blur (`bg-background/80 backdrop-blur-md`), sem moldura escura fixa.
-- Bottom tab bar fixa no mobile (`md:hidden`) com 5 rotas (home, my-cards, addresses, agenda, reuniões) + i18n. Perfil e admin vivem só no menu.
-- Tipografia Outfit (única família de UI; mono Inconsolata só para dados técnicos).
-- Fonte de inputs ≥ `16px` (anti-zoom iOS).
-- Semântica de mapa preservada: vermelho padrão/pendente, azul seleção, verde confirmado, amarelo sugerido, cinza cancelado.
+**Características principais:**
+- Um acento só. `#ff6828` não é decoração: marca ações primárias, a aba ativa e o item selecionado.
+- Fundos neutros puros, sem tons quentes ou frios.
+- Tipografia de alta legibilidade, pensada para leitura em movimento e em tela pequena.
+- Navegação inferior fixa com rótulos visíveis, como em apps nativos.
+- Interações com resposta imediata, feedback tátil e transições que respeitam a preferência de movimento reduzido.
+- Layout adaptado do celular para o desktop, sem perder a base mobile.
 
 ## Colors
 
-Paleta dual-theme com neutros quentes e um acento de marca que também é a ação primária.
+### Acento
 
-### Primary
-- **Laranja Direcciones** (`#ff6828`): marca + ação primária. Usado em botões `default`, foco (`--ring`), tab bar ativa, dia "hoje" no calendário, badge de tipo, item admin do menu. **Foreground** em laranja é sempre `#2a1405` (marrom-escuro de alto contraste) — nunca `text-white`.
+- **Laranja Direcciones (`#ff6828`)**: único acento. Usado em botões primários, aba ativa, item selecionado, indicador de foco no modo escuro e destaque da data de hoje.
+- **Texto sobre laranja** é sempre preto (`#000000`), com contraste de cerca de 7,3:1. Texto branco sobre laranja não é permitido.
+- **Laranja nunca é usado como texto sobre fundo branco**, pois o contraste fica em cerca de 2,9:1, abaixo do mínimo de 4,5:1 do WCAG. Em fundo branco, o laranja só aparece como preenchimento, nunca como texto ou contorno fino.
 
-### Meeting (Reuniões)
-- **Azul Meeting** (`#1c69d4`, token `--color-meeting`): cor de destaque de tudo que é do módulo Reuniões — cabeçalho da seção na home, botão sólido "Ver programação", header sticky e abas do bottom-sheet, link "Ver programação completa", fundo tint (`bg-meeting/10`–`/20`) do card e do skeleton, aba Reuniões da tab bar e item Reuniões do menu quando ativos (caixa sólida `bg-meeting` com ícone branco). **Texto azul** usa `--color-meeting-text` (`text-meeting-text`): `#1c69d4` no claro (≈5.2:1) e `#7ab5f0` no escuro (≈6.9:1) — nunca `text-meeting` cru para texto no dark mode.
-- **Cores de seção do programa** (Tesouros, Seamos, etc.) vêm do domínio (`meetingSectionMetaOf`) e não mudam; em texto pequeno use `text-xl font-bold uppercase` (large text ≥3:1).
-- **Numeração do programa** (`numberProgramParts` em `features/meetings/domain`): só partes de conteúdo ganham número, em sequência contínua (é esse total que o card da home exibe); cânticos e moldura (`president`, `opening-song/comments`, `concluding-comments/song`, `middle/watchtower-song`) ficam sem número; blocos sem parte numerada não mostram cabeçalho e a abertura (`placement: opening`) não tem divisórias — espelha o impresso do Meeting.
-- **Relógio do programa** (`timeProgramParts` em `features/meetings/utils`): cada linha mostra a hora de início (base = início da reunião + durações), com +1 min posterior na leitura da Bíblia e em toda parte de Seamos; número vai inline no título ("4. Empiece"), sem selo separado.
+### Neutros
 
-### Neutral
-- **Off-white** (`#faf8f5`): fundo claro de página (`--background`).
-- **Quase-preto quente** (`#161310`): fundo escuro de página.
-- **Card claro** (`#ffffff`) / **Card escuro** (`#1f1b17`): superfícies elevadas.
-- **Borda quente**: `#e5ded3` (claro) / `rgb(255 255 255 / 0.12)` (escuro).
-- **Muted**: `#eee9e1` (claro) / `#2a2620` (escuro); texto `--muted-foreground` `#6b6357` / `#a49a8d`.
-- **Destrutivo**: `#d93535` (claro) / `#f05b5b` (escuro).
+| Token | Claro | Escuro | Uso |
+| --- | --- | --- | --- |
+| Fundo | `#ffffff` | `#000000` | Fundo de página |
+| Superfície | `#f4f4f4` | `#111111` | Áreas de agrupamento |
+| Superfície elevada | `#ffffff` com contorno | `#1a1a1a` | Cards e folhas (sheets) |
+| Texto principal | `#000000` (21:1) | `#ffffff` (21:1) | Títulos e corpo |
+| Texto secundário | `#595959` (7:1) | `#a6a6a6` (8,6:1) | Legendas e metadados |
+| Borda de campo | `#767676` (4,5:1) | `#8c8c8c` (6,2:1) | Contorno de inputs |
+| Foco | `#000000` | `#ff6828` | Anel de foco visível |
 
-### Named Rules
-**The Warm Neutral Rule.** Fundos e bordas usam neutros quentes (amarelados/marrom-sujo), nunca cinzas frios ou azulados.
+### Estados sem cores extras
 
-**The Orange Action Rule.** `#ff6828` é reservado para ações e estados ativos. Texto sobre laranja usa `--color-brand-foreground` (`#2a1405`); `text-white` sobre laranja é proibido por baixo contraste.
+Como o projeto usa apenas o acento, os estados são comunicados por **forma, ícone e texto**, nunca só por cor.
+
+- **Sucesso, pendente e erro**: ícone + texto + forma diferente. Por exemplo, "Confirmado" com check, "Pendente" com relógio, "Erro" com alerta.
+- **Ação destrutiva**: botão com contorno preto (ou branco no escuro), ícone de lixeira e confirmação em folha separada.
+- **Pins do mapa** (levantamento):
+  - **Pendente**: círculo com contorno sólido.
+  - **Sugerido**: círculo com contorno tracejado.
+  - **Confirmado**: círculo preenchido com ícone de check.
+  - **Cancelado**: círculo com ícone de X e texto riscado na legenda.
+  - **Selecionado**: círculo laranja com anel externo.
+
+### Regras de cor
+
+**The One Accent Rule.** `#ff6828` é a única cor cromática do sistema. Qualquer nova cor exige aprovação explícita do time de produto.
+
+**The Contrast Rule.** Todo texto deve ter no mínimo 4,5:1 com o fundo. Textos grandes (a partir de 24px ou 19px em negrito) devem ter no mínimo 3:1. Elementos gráficos necessários para entender a interface devem ter no mínimo 3:1.
 
 ## Typography
 
-**UI Font:** Outfit (pesos 400 / 500 / 600 / 700; fallback: ui-sans-serif, system-ui).
-**Mono Font:** Inconsolata (fallback: ui-monospace) — apenas dados técnicos.
+**Fonte principal:** Atkinson Hyperlegible Next, uma fonte gratuita e de código aberto (licença SIL OFL 1.1), criada para aumentar a legibilidade para pessoas com baixa visão. Ela tem 7 pesos (ExtraLight a ExtraBold), versões itálicas e suporte a mais de 150 idiomas, incluindo português e espanhol. Recomendo a versão variável para reduzir o número de arquivos carregados.
 
-**Character:** sans geométrica amigável e neutra, com títulos em peso 600/700 e tracking levemente apertado (`tracking-tight`) para a leitura de títulos; corpo em 400.
+**Fonte de dados técnicos:** Atkinson Hyperlegible Mono, com caracteres de largura fixa, usada apenas para códigos, coordenadas e números de registro.
 
-### Hierarchy
-- **Display** (600, 3rem, 1.1): títulos hero; logo do login.
-- **Title** (600, 1.5rem, 1.25): títulos de página (`text-2xl font-semibold tracking-tight`).
-- **Heading** (600/700, 1.25rem, 1.25): subtítulos e cabeçalhos de card.
-- **Body** (400, 1rem, 1.5): texto principal.
-- **Label** (500, 0.875rem, 1): rótulos de campo; tab bar em `text-xs`.
-- **Micro** (500, 0.625rem, 1.333): micro-rótulos de resumo e rótulos de estado em caixa alta com `tracking-widest` (ex.: hero de saldo, agrupadores de filtro).
-- **Mono** (400, 1rem, 1.5): dados técnicos.
+**Caráter:** letras bem distintas (como `1`, `l` e `I`, ou `O` e `0`), contornos abertos e espaçamento generoso. Não use letras espaçadas nem caixa alta em textos longos.
+
+### Hierarquia
+
+- **Display** (800, 2.5rem, 1.15): títulos de tela inicial e telas de boas-vindas.
+- **Title** (700, 1.5rem, 1.25): título de página, equivalente ao "large title" nativo.
+- **Heading** (700, 1.25rem, 1.3): subtítulos e títulos de card.
+- **Body** (400, 1rem, 1.5): texto principal. Nunca menor que 16px.
+- **Label** (600, 0.875rem, 1.3): rótulos de campo, abas e botões secundários.
+- **Caption** (500, 0.75rem, 1.4): metadados. Nunca menor que 12px.
+- **Mono** (400, 0.875rem, 1.5): dados técnicos.
+
+**Regras de leitura:**
+- Linha de texto com 45 a 75 caracteres.
+- Entre parágrafos, espaço igual a 1 linha.
+- Sem itálico em blocos de texto longos.
+- Espanhol tem cerca de 20 a 30% mais caracteres que o português. Todo layout deve acomodar textos mais longos sem cortar ou sobrepor conteúdo.
 
 ## Layout
 
-Mobile-first. Conteúdo centralizado em `max-w-5xl` (listagens) ou `max-w-md` (telas centrais), padding lateral `px-4` no mobile crescendo para `sm:px-6`/`lg:px-8`. Grids de listagem 1 coluna no mobile → 2+ em `sm`. Header `h-16` (mobile) → `h-20` (desktop). Respeita `safe-area-insets` (`env(safe-area-inset-*)`) em elementos fixos (bottom tab bar, drawer, footer).
+**Mobile-first:** tela base de 360 a 430px de largura, com margens laterais de 16px. Em telas maiores, as margens crescem para 24px no `sm`, 32px no `md` e o conteúdo é limitado a 1200px no `xl`.
 
-Espaçamento rítmico base: `gap-4`/`space-y-4` entre blocos; cards internos `p-4`.
+**Estrutura do app (app-shell):**
+- **Cabeçalho** compacto com título grande, que encolhe ao rolar.
+- **Conteúdo** com rolagem interna nas telas principais. A página inteira não rola nas telas de navegação.
+- **Barra inferior** fixa com até 5 abas, em todas as telas principais.
+
+**Desktop:** a barra inferior vira barra lateral a partir de `lg`. A mesma base de componentes é usada nos dois formatos.
+
+**Ritmo:** grade de 4px. Espaçamentos entre blocos de 16 ou 24px. Espaçamento interno de cards de 16px.
+
+**Áreas seguras:** todos os elementos fixos respeitam `env(safe-area-inset-*)` e `viewport-fit=cover`.
 
 ## Elevation & Depth
 
-Sistema predominantemente plano; profundidade vem do contraste de superfícies e de sombras leves de estado.
+Sistema plano. Profundidade vem de contraste de superfície e de camadas com fundo escurecido, não de sombra.
 
-### Shadow Vocabulary
-- **Ambient-weak** (`shadow-xs`): repouso de cards e containers.
-- **Hover** (`hover:shadow-md`): elevação no hover de cards interativos.
-- **Drawer / Modal** (`shadow-2xl`): camadas flutuantes.
-- **Marker** (`box-shadow: 0 2px 6px rgba(0,0,0,0.3)`): pins do mapa.
+- **Repouso**: sem sombra. Cards usam superfície ou contorno.
+- **Folhas (sheets) e menus**: sombra leve e overlay preto a 50%.
+- **Feedback de pressão**: escala de 0,97 e leve redução de opacidade, em até 120 ms.
 
-**The Flat-By-Default Rule.** Superfícies são planas em repouso; sombra aparece como resposta de estado (hover) ou em camadas flutuantes, nunca como decoração permanente.
+**The Flat-By-Default Rule.** Sem sombra decorativa. Se o contraste entre superfícies não basta para separar os elementos, aumente o contraste do contorno.
 
 ## Shapes
 
-Cantos generosos: radius base `0.875rem` (`--radius`). Botões e controles `rounded-md`, cards `rounded-2xl`, chips/badges/pills `rounded-full`. Pins do mapa são circulares (`border-radius: 50%`) com borda branca de 2px. Botões de destaque de entrada (login) usam `rounded-full` estilo app bancário.
+- **Botões e campos**: `rounded-md` (12px).
+- **Cards**: `rounded-lg` (16px).
+- **Folhas (bottom sheets)**: `rounded-sheet` (28px) apenas nas bordas superiores.
+- **Chips e badges**: `rounded-full`.
+- **Pins do mapa**: circulares, com contorno de 2px.
 
 ## Components
 
-### Buttons
-- **Shape:** `rounded-md`, altura `h-9` (padrão); `rounded-full` nos CTAs de alta ênfase (login).
-- **Primary (default):** `bg-primary text-primary-foreground` — laranja `#ff6828` com texto `#2a1405` (`hover:bg-primary/90`).
-- **Destructive:** vermelho `--destructive`, texto branco.
-- **Outline / Secondary / Ghost:** variantes utilitárias shadcn.
-- **Focus:** `focus-visible:ring-[3px] focus-visible:ring-ring/50`.
+### Botões
+- **Primário**: fundo `#ff6828`, texto preto, altura de 52px. Uma tela deve ter no máximo um botão primário visível.
+- **Secundário**: fundo transparente, contorno de 2px na cor do texto, mesma altura.
+- **Texto (ghost)**: apenas para ações de baixa importância. Área de toque mínima de 44×44px, mesmo que o texto seja menor.
+- **Destrutivo**: contorno preto ou branco, ícone e texto explícito, confirmação obrigatória.
 
-### Chips / Badges
-- **Style:** pílula `rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium`; variantes semânticas (verde confirmado/ativo, vermelho pendente/erro, âmbar sugerido).
-- **State:** toggle ativo = `border-brand bg-brand text-brand-foreground shadow-md`.
+### Campos
+- Altura de 52px, fonte de 16px (evita zoom automático no iOS).
+- Rótulo sempre visível acima do campo. Placeholder nunca substitui o rótulo.
+- Erro com ícone, texto descritivo e foco no primeiro campo com problema.
+- Campos de data e hora usam seletores nativos quando disponíveis.
 
-### Cards / Containers
-- **Corner Style:** `rounded-2xl` (1.25rem) padrão.
-- **Background:** `bg-card` (`#ffffff` / `#1f1b17` no escuro).
-- **Shadow Strategy:** `shadow-xs` repouso, `hover:shadow-md`; ver Elevation.
-- **Border:** `border` com `--border` (quente).
-- **Internal Padding:** `p-4` (16px) padrão.
+### Barra inferior
+- Altura de 64px mais a área segura do sistema.
+- Ícone de 24px com rótulo de 12px ou 14px, sempre visível. Nunca usar apenas ícone.
+- Aba ativa: ícone e rótulo em `#000000` no claro e `#ff6828` no escuro, com indicador preenchido atrás do ícone.
 
-### Inputs / Fields
-- **Style:** `h-9 rounded-md border border-input bg-transparent px-3 py-1 shadow-xs`; fonte `16px` (anti-zoom iOS).
-- **Focus:** ring laranja (`focus-visible:ring-ring/50`).
-- **Error / Disabled:** `aria-invalid:border-destructive`; disabled com `opacity-50`.
+### Cards
+- Fundo de superfície, contorno sutil, raio de 16px e padding de 16px.
+- Título em Heading, metadados em Caption.
+- Toda o card é área de toque, com feedback de pressão.
 
-### Navigation
-- **Desktop header:** `bg-background/80 backdrop-blur-md`, logo "Direcciones" sem moldura, LanguageSelector + toggle de tema + botão de menu.
-- **Mobile:** drawer deslizante com itens `rounded-2xl` (ícone em caixa, rota ativa com `bg-brand/10` + `aria-current` — Reuniões usa `bg-meeting/10` com caixa `bg-meeting`), Home sem duplicar, e rodapé fixo (`shrink-0 border-t`, nav com `min-h-0`) com LanguageSelector e Sair sempre visíveis; haptic + overlay `bg-black/60 backdrop-blur-sm`.
-- **Bottom tab bar (mobile):** fixa na base, `bg-background/95 backdrop-blur-md`, 5 itens (home, my-cards, addresses, agenda, reuniões); ativo `text-brand` com ícone `scale-110` — Reuniões ativa usa `text-meeting-text`; rótulos com `truncate`.
-- **Home menu:** tiles grandes `rounded-2xl p-4 pl-6 shadow-xs`; item admin em `bg-brand text-brand-foreground`, demais em `bg-card`.
+### Chips de status
+- Ícone + texto + forma (ver Colors). Altura mínima de 32px.
 
-### Signature Component — Card visual de endereço
-Link-imagem em `aspect-video` com overlay gradiente `from-black/85 via-black/35 to-black/5`, tipo no canto superior em badge `bg-black/60 backdrop-blur-sm`, nome em `text-white` e endereço com `MapPin` em `text-white/90`, badges de status (confirmada/ativa). Hover: `scale-105` na imagem + overlay escurece.
+### Folhas (bottom sheets)
+- Usadas para filtros, confirmações e formulários curtos.
+- Arrastável para fechar, com botão de fechar visível para quem não usa gestos.
+
+### Feedback
+- **Carregamento**: skeletons com contraste suficiente. Nunca apenas spinner em telas inteiras.
+- **Vazio**: ícone, título e um próximo passo.
+- **Offline**: faixa discreta no topo com ícone e texto indicando que os dados em cache estão sendo mostrados e quantas alterações aguardam envio.
+
+### Mapa
+- Controles com área de toque de 44px.
+- Toda ação feita por arraste também tem alternativa por toque (WCAG 2.5.7).
+- Pins seguem as formas descritas em Colors.
+
+## Motion
+
+- Transições de tela em 200 a 300ms, com deslize lateral no mobile e fade no desktop.
+- Animações apenas de `transform` e `opacity`, para manter 60fps em aparelhos de entrada.
+- Respeitar `prefers-reduced-motion`: sem deslize, apenas troca instantânea ou fade curto.
+- Feedback tátil com `navigator.vibrate` quando suportado, em ações confirmadas.
+
+## Accessibility (WCAG 2.2 AA)
+
+- **Contraste**: textos e elementos conforme as tabelas de Colors.
+- **Alvos de toque**: mínimo de 44×44px, com 8px entre alvos adjacentes (WCAG 2.5.8 e recomendação AAA).
+- **Foco**: anel visível em todos os controles, com contraste mínimo de 3:1. No claro, anel preto de 2px com deslocamento. No escuro, anel laranja.
+- **Foco não obstruído** por barra inferior ou cabeçalho fixos (WCAG 2.4.11).
+- **Gestos**: toda ação que depende de arraste ou gesto complexo tem alternativa por toque (WCAG 2.5.7).
+- **Autenticação**: login via Google OAuth ou convite, sem testes cognitivos como digitar códigos de memória (WCAG 3.3.8).
+- **Entrada redundante**: não pedir de novo dados já informados na mesma sessão (WCAG 3.3.7).
+- **Texto escalável**: layout funciona com fonte até 200%, sem cortes.
+- **Idioma**: `lang` correto em cada página (`pt-BR` ou `es`) e troca de idioma disponível em todas as telas.
+- **Leitores de tela**: rótulos ARIA em ícones, ordem de leitura coerente com a visual e anúncios de mudança de estado.
+
+## Responsive e Dark Mode
+
+- **Claro**: fundo `#ffffff`, texto preto, acento como preenchimento.
+- **Escuro**: fundo `#000000`, texto branco, acento também em texto e foco.
+- **Automático**: segue `prefers-color-scheme`, com alternância manual visível nas configurações.
+- Imagens e fotos de endereço ganham leve escurecimento no escuro, para não ofuscar a interface.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usar `#ff6828` como ação primária (botões default, tab ativa, toggle) e foco (`--ring`).
-- **Do** usar `text-brand-foreground` (`#2a1405`) sobre laranja — nunca `text-white`.
-- **Do** manter neutros quentes em fundos e bordas (Warm Neutral Rule).
-- **Do** usar `rounded-2xl` para cards e `rounded-full` para chips/pins.
-- **Do** usar `shadow-xs` em repouso e `hover:shadow-md` em interação.
-- **Do** aplicar `font-size: 16px` em inputs para evitar zoom no iOS.
-- **Do** respeitar safe-area-insets em elementos fixos.
-- **Do** manter header claro/blur sem moldura escura fixa.
+- Use `#ff6828` apenas para ação primária, estado ativo e foco no escuro.
+- Use texto preto sobre laranja.
+- Use rótulos visíveis em toda navegação.
+- Use um botão primário por tela.
+- Use Atkinson Hyperlegible Next em todo o app, com pesos para criar hierarquia.
+- Teste cada tela em 360px, com fonte em 200% e com o texto em espanhol.
+- Carregue a fonte em subconjuntos (latim e latim estendido) para manter o app leve.
 
 ### Don't:
-- **Don't** usar `text-white` sobre fundo laranja (contraste insuficiente).
-- **Don't** usar o shell escuro `#0c232a` como moldura fixa de header/footer.
-- **Don't** usar neutros frios/azulados em superfícies e bordas.
-- **Don't** remover o ring de foco (`ring-[3px]`) dos controles.
-- **Don't** usar sombras pesadas em repouso — profundidade vem de contraste de superfícies.
-- **Don't** misturar texto espanhol e português na mesma UI — sempre via dicionários i18n.
+- Não use laranja como texto sobre fundo branco.
+- Não use texto branco sobre laranja.
+- Não use cores extras para status: o estado precisa de ícone e texto.
+- Não use sombras decorativas.
+- Não use placeholder como rótulo.
+- Não use ícones sem rótulo na navegação principal.
+- Não anime propriedades de layout (largura, altura, margem).
+- Não coloque texto em caixa alta longo nem com espaçamento entre letras.
+
