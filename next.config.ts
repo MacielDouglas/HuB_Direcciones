@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
   },
 
   experimental: {
-    optimizePackageImports: ["lucide-react", "radix-ui", "@radix-ui/react-slot"],
+    optimizePackageImports: ["lucide-react", "radix-ui"],
   },
 
   images: {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useHaptic } from "@/app/hooks/useHaptic";
 import { Button } from "@/components/ui/button";
 import { signIn } from "@/lib/auth-client";
 import { useI18n } from "@/lib/i18n/I18nProvider";
@@ -37,10 +38,12 @@ export default function LoginButton() {
   // Anti open-redirect: só aceita caminho interno relativo
   const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/";
   const [loading, setLoading] = useState(false);
+  const { vibrate } = useHaptic();
   const { t } = useI18n();
 
   const handleClick = async () => {
     if (loading) return;
+    vibrate("light"); // feedback tátil — emoção no toque
     setLoading(true);
     try {
       await signIn(next);
@@ -53,7 +56,8 @@ export default function LoginButton() {
   return (
     <Button
       onClick={() => handleClick()}
-      className="h-11 w-full rounded-full border border-white/15 bg-white/10 text-base font-medium text-white backdrop-blur-md transition-colors hover:bg-white/20 focus-visible:ring-white/30"
+      className="h-11 w-full rounded-full bg-[#D05523] text-white font-medium text-base shadow-lg shadow-[#D05523]/30 transition-all active:scale-[0.95] hover:bg-[#C44917] hover:shadow-[#C44917]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D05523] disabled:opacity-70 disabled:shadow-none animate-fade-in-up"
+      style={{ animationDelay: "0.5s" }}
       disabled={loading}
     >
       {loading ? (
@@ -63,7 +67,9 @@ export default function LoginButton() {
         </>
       ) : (
         <>
-          <GoogleIcon className="size-5" />
+          <div className="flex items-center justify-center w-6 h-6 rounded-full bg-white/20">
+            <GoogleIcon className="size-5 mr-0" />
+          </div>
           {t.login.loginWithGoogle}
         </>
       )}

@@ -1,6 +1,12 @@
 "use client";
 
 import { useHaptic } from "@/app/hooks/useHaptic";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { localeLabels } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/types";
@@ -8,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { updateUserLanguageAction } from "@/server/users/user.action";
 import { Languages } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export function LanguageSelector({
   className,
@@ -20,6 +27,7 @@ export function LanguageSelector({
   const { vibrate } = useHaptic();
   const router = useRouter();
   const locales: Locale[] = ["pt", "es"];
+  const [isCompactOpen, setIsCompactOpen] = useState(false);
 
   function handleChangeLanguage(next: Locale) {
     setLocale(next);
@@ -28,36 +36,44 @@ export function LanguageSelector({
       /* persistência no banco é best-effort — cookie/localStorage seguem valendo */
     });
     router.refresh();
+    if (compact) setIsCompactOpen(false);
   }
 
   if (compact) {
     return (
-      <fieldset
-        aria-label={t.login.chooseLanguage}
-        className={cn(
-          "inline-flex w-fit rounded-full border border-white/15 bg-white/10 p-1 backdrop-blur-sm",
-          className,
-        )}
-      >
-        {locales.map((l) => (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
           <button
-            key={l}
             type="button"
-            onClick={() => handleChangeLanguage(l)}
-            aria-pressed={locale === l}
-            aria-label={localeLabels[l]}
+            aria-label={t.login.chooseLanguage}
+            aria-expanded={isCompactOpen}
+            onClick={() => setIsCompactOpen((prev) => !prev)}
             className={cn(
-              "min-h-11 rounded-full px-4 text-xs font-medium transition-colors",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-              locale === l
-                ? "bg-brand text-brand-foreground shadow-sm"
-                : "text-white/70 hover:text-white",
+              "inline-flex items-center justify-center w-fit min-h-11 rounded-full border border-white/15 bg-white/10 px-3 py-1 backdrop-blur-sm text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+              className,
             )}
           >
-            {l.toUpperCase()}
+            <Languages className="size-4 size-4 aria-hidden" />
+            <span className="ml-1.5 text-white/90 uppercase">{locale.toUpperCase()}</span>
           </button>
-        ))}
-      </fieldset>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {locales.map((l) => (
+            <DropdownMenuItem
+              key={l}
+              onClick={() => handleChangeLanguage(l)}
+              className={cn(
+                "text-xs font-medium transition-colors",
+                locale === l
+                  ? "bg-brand text-brand-foreground font-bold"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent",
+              )}
+            >
+              {localeLabels[l]}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
     );
   }
 
@@ -67,25 +83,34 @@ export function LanguageSelector({
         <Languages className="size-3.5" aria-hidden="true" />
         {t.user.languagePreference}
       </span>
-      <div className="inline-flex w-fit rounded-full border border-border bg-card p-1 shadow-xs">
-        {locales.map((l) => (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
           <button
-            key={l}
             type="button"
-            onClick={() => handleChangeLanguage(l)}
-            aria-pressed={locale === l}
             className={cn(
-              "min-h-10 rounded-full px-4 text-sm font-medium transition-colors",
-              "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-              locale === l
-                ? "bg-brand text-brand-foreground shadow-sm"
-                : "text-muted-foreground hover:text-foreground",
+              "inline-flex w-fit min-h-11 rounded-full border border-border bg-card p-1 shadow-xs text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
             )}
           >
-            {localeLabels[l]}
+            {localeLabels[locale]}
           </button>
-        ))}
-      </div>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {locales.map((l) => (
+            <DropdownMenuItem
+              key={l}
+              onClick={() => handleChangeLanguage(l)}
+              className={cn(
+                "text-sm font-medium transition-colors",
+                locale === l
+                  ? "bg-brand text-brand-foreground font-bold shadow-sm"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {localeLabels[l]}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }

@@ -122,7 +122,7 @@ const es: I18nDictionary = {
   },
   login: {
     title: "Iniciar sesión",
-    welcome: "Bienvenido a",
+    welcome: "Acceda a su organización",
     withGoogle: "Para comenzar, inicie sesión con su cuenta Google.",
     loginDescription: "Accede a tu cuenta de forma rápida y segura.",
     loginWithGoogle: "Continuar con Google",
