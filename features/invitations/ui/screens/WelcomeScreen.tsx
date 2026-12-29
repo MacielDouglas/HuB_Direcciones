@@ -22,7 +22,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { redeemWelcomeTokenAction } from "../../applications/inviteToken.action";
 
@@ -55,6 +55,10 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
   const [orgNameError, setOrgNameError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [successOrg, setSuccessOrg] = useState<SuccessOrg | null>(null);
+
+  // O botão só fica ativo quando o Zod confirma que o token tem exatamente
+  // 9 caracteres alfanuméricos (sem ambíguos).
+  const tokenValid = useMemo(() => accessTokenSchema.safeParse(token).success, [token]);
 
   async function handleSubmit(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
@@ -325,7 +329,7 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
                     </div>
                   </>
                 ) : (
-                  <div className="flex flex-col gap-2">
+                  <div className="flex flex-col items-center gap-2 max-w-xs mx-auto">
                     <Label htmlFor="welcome-token">{t.invitations.tokenLabel}</Label>
                     <InputOTP
                       id="welcome-token"
@@ -348,6 +352,7 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
                       containerClassName="gap-2"
                       aria-label={t.invitations.tokenLabel}
                       aria-describedby="welcome-token-hint"
+                      className="w-full max-w-xs"
                     >
                       {[0, 1, 2].map((group) => (
                         <InputOTPGroup key={group} className="rounded-xl">
@@ -363,7 +368,7 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
                     </InputOTP>
                     <p
                       id="welcome-token-hint"
-                      className="text-xs leading-relaxed text-muted-foreground"
+                      className="text-xs leading-relaxed text-muted-foreground text-center"
                     >
                       {t.invitations.tokenHint}
                     </p>
@@ -372,7 +377,7 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
 
                 <Button
                   type="submit"
-                  disabled={loading}
+                  disabled={!tokenValid || loading}
                   aria-busy={loading}
                   className="min-h-12 w-full gap-2 rounded-full px-5 font-semibold active:scale-[0.98]"
                 >

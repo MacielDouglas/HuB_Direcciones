@@ -625,6 +625,8 @@ export type I18nDictionary = {
     deleteAccount: string;
     deleteAccountDescription: string;
     deleteAccountTitle: string;
+    deleteAccountLgpd: string;
+    deleteAccountData: string;
     deleteAccountIrreversible: string;
     confirmEmailLabel: string;
     deletePermanently: string;

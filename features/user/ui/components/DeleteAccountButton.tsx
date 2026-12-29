@@ -5,7 +5,6 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
-  AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
@@ -18,7 +17,7 @@ import { clearOfflineSession } from "@/features/pwa/core/offline-store";
 import { resolveActionError } from "@/lib/action-error";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { deleteAccountAction } from "@/server/organization/delete-account.action";
-import { Loader2, Trash2 } from "lucide-react";
+import { AlertTriangle, Loader2, Trash2 } from "lucide-react";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -56,46 +55,57 @@ export function DeleteAccountButton({ userEmail }: { userEmail: string }) {
         </Button>
       </AlertDialogTrigger>
 
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t.user.deleteAccountTitle}</AlertDialogTitle>
-          <AlertDialogDescription asChild>
-            <div className="flex flex-col gap-3">
-              <p>{t.user.deleteAccountIrreversible}</p>
-              <div className="flex flex-col gap-1.5">
-                <Label htmlFor="confirm-email" className="text-sm">
-                  {t.user.confirmEmailLabel}{" "}
-                  <span className="font-mono text-foreground">{userEmail}</span>
-                </Label>
-                <Input
-                  id="confirm-email"
-                  value={confirmText}
-                  onChange={(e) => setConfirmText(e.target.value)}
-                  placeholder={userEmail}
-                  autoComplete="off"
-                />
-              </div>
-            </div>
-          </AlertDialogDescription>
-        </AlertDialogHeader>
+      <AlertDialogContent className="rounded-3xl p-0 sm:p-6">
+        <div className="flex flex-col items-center gap-3 rounded-3xl bg-surface-dark text-white p-6 sm:p-8 text-center">
+          <div className="grid size-14 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
+            <AlertTriangle className="size-6" aria-hidden="true" />
+          </div>
+          <AlertDialogHeader className="gap-1.5">
+            <AlertDialogTitle className="text-2xl font-semibold tracking-tight">
+              {t.user.deleteAccountTitle}
+            </AlertDialogTitle>
+          </AlertDialogHeader>
 
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={isLoading} onClick={() => setConfirmText("")}>
-            {t.common.cancel}
-          </AlertDialogCancel>
-          <AlertDialogAction
-            onClick={handleDelete}
-            disabled={!isConfirmed || isLoading}
-            className="bg-destructive hover:bg-destructive/90 gap-2"
-          >
-            {isLoading ? (
-              <Loader2 className="size-4 animate-spin" aria-hidden />
-            ) : (
-              <Trash2 className="size-4" aria-hidden />
-            )}
-            {t.user.deletePermanently}
-          </AlertDialogAction>
-        </AlertDialogFooter>
+          <div className="space-y-3 text-white/85 text-sm leading-relaxed">
+            <p>{t.user.deleteAccountLgpd}</p>
+            <p className="font-medium">{t.user.deleteAccountData.replace("{email}", userEmail)}</p>
+          </div>
+        </div>
+
+        <div className="border-t border-border p-5 sm:p-6">
+          <div className="flex flex-col gap-3">
+            <Label htmlFor="confirm-email" className="text-sm font-medium text-foreground">
+              {t.user.confirmEmailLabel}{" "}
+              <span className="font-mono text-foreground">{userEmail}</span>
+            </Label>
+            <Input
+              id="confirm-email"
+              value={confirmText}
+              onChange={(e) => setConfirmText(e.target.value)}
+              placeholder={userEmail}
+              autoComplete="off"
+              className="h-11"
+            />
+          </div>
+
+          <AlertDialogFooter className="gap-2 pt-1 sm:flex-row">
+            <AlertDialogCancel disabled={isLoading} onClick={() => setConfirmText("")}>
+              {t.common.cancel}
+            </AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDelete}
+              disabled={!isConfirmed || isLoading}
+              className="bg-destructive hover:bg-destructive/90 gap-2 rounded-full px-6"
+            >
+              {isLoading ? (
+                <Loader2 className="size-4 animate-spin" aria-hidden />
+              ) : (
+                <Trash2 className="size-4" aria-hidden />
+              )}
+              {t.user.deletePermanently}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </div>
       </AlertDialogContent>
     </AlertDialog>
   );

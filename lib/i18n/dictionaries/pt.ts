@@ -702,6 +702,10 @@ const ptBR: I18nDictionary = {
     deleteAccountDescription:
       "Excluir permanentemente sua conta do aplicativo. A sua pessoa permanece nas organizações como pessoa sem usuário.",
     deleteAccountTitle: "Excluir a conta permanentemente?",
+    deleteAccountLgpd:
+      "Ao excluir sua conta permanentemente, todas as suas informações pessoais — nome, imagem e e-mail — serão apagadas e removidas totalmente do banco de dados, conforme a Lei Geral de Proteção de Dados (LGPD).",
+    deleteAccountData:
+      "Os dados da conta de {email} serão eliminados irreversivelmente. Esta ação não pode ser desfeita.",
     deleteAccountIrreversible:
       "Esta ação é irreversível. Sua conta de login é excluída, mas a sua pessoa (nome, papel, cartões e endereços registrados) permanece nas organizações.",
     confirmEmailLabel: "Digite seu e-mail para confirmar:",
@@ -734,7 +738,7 @@ const ptBR: I18nDictionary = {
     welcomeFormHint:
       "O token tem 9 caracteres entre letras e números. Pode digitar em minúsculas: ajustamos para você.",
     welcomeSignedInAs: "Conectado como {email}",
-    welcomeSessionTitle: "Outra conta ou não quer continuar?",
+    welcomeSessionTitle: "Quer sair no momento ou usar uma outra conta cadastrada?",
     welcomeSessionHint:
       "Saia para entrar com outra conta Google ou exclua a conta se não quiser seguir.",
     welcomeNeedHelp: "Não tem um token? Peça ao administrador da sua organização.",
