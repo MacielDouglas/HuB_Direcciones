@@ -7,6 +7,7 @@ import {
   AlertDialogContent,
   AlertDialogFooter,
   AlertDialogHeader,
+  AlertDialogOverlay,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
@@ -55,6 +56,7 @@ export function DeleteAccountButton({ userEmail }: { userEmail: string }) {
         </Button>
       </AlertDialogTrigger>
 
+      <AlertDialogOverlay className="bg-black/80" />
       <AlertDialogContent className="bg-transparent rounded-3xl p-0 sm:p-6 border-none shadow-none">
         <div className="flex flex-col items-center gap-3 rounded-3xl bg-surface-dark text-white p-6 sm:p-8 text-center">
           <div className="grid size-14 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
@@ -72,7 +74,7 @@ export function DeleteAccountButton({ userEmail }: { userEmail: string }) {
           </div>
         </div>
 
-        <div className="border-t border-border p-5 sm:p-6 bg-card">
+        <div className="rounded-3xl bg-card p-5 sm:p-6">
           <div className="flex flex-col gap-3">
             <Label htmlFor="confirm-email" className="text-sm font-medium text-foreground">
               {t.user.confirmEmailLabel}{" "}
@@ -95,14 +97,14 @@ export function DeleteAccountButton({ userEmail }: { userEmail: string }) {
             <AlertDialogAction
               onClick={handleDelete}
               disabled={!isConfirmed || isLoading}
-              className="flex items-center gap-2 bg-destructive hover:bg-destructive/90 rounded-full px-6 py-2.5"
+              className="flex items-center justify-center gap-2 bg-destructive hover:bg-destructive/90 rounded-full px-6 py-3"
             >
               {isLoading ? (
                 <Loader2 className="size-4 animate-spin" aria-hidden />
               ) : (
-                <Trash2 className="size-3.5" aria-hidden />
+                <Trash2 className="size-4" aria-hidden />
               )}
-              <span className="text-sm font-medium leading-none">{t.user.deletePermanently}</span>
+              <span className="text-sm font-medium">{t.user.deletePermanently}</span>
             </AlertDialogAction>
           </AlertDialogFooter>
         </div>
