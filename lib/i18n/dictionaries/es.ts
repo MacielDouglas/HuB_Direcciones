@@ -59,6 +59,8 @@ const es: I18nDictionary = {
       addressFields: "Cargando campos de dirección",
       gpsFields: "Cargando campos GPS",
       imageField: "Cargando campo de imagen",
+      welcome: "Cargando bienvenida",
+      superAdmin: "Cargando panel del super usuario",
       demo: "Cargando demostración…",
     },
   },
@@ -131,6 +133,8 @@ const es: I18nDictionary = {
     loginError: "No se pudo ingresar. Verifica la conexión e inténtalo de nuevo.",
     chooseLanguage: "Elige tu idioma",
     demoButton: "Explorar demo sin cuenta",
+    afterLoginHint:
+      "Después de iniciar sesión, serás llevado a tu organización o a la pantalla de bienvenida.",
   },
   demo: {
     badge: "Demostración",
@@ -246,6 +250,10 @@ const es: I18nDictionary = {
     eventsToday: "{count} eventos hoy",
     cardsAddresses: "ver tus direcciones",
     goToCards: "Ir a mis tarjetas",
+    organizationSection: "Tu organización",
+    orgSubtitle: "Organización /{orgSlug}",
+    noCardsTitle: "Aún no tienes tarjetas",
+    noCardsDescription: "Registra una nueva dirección para empezar a recibir tarjetas asignadas.",
     nextMeeting: {
       title: "Próxima reunión",
       partsCount: "{count} partes",
@@ -748,6 +756,7 @@ const es: I18nDictionary = {
     welcomeNeedHelp: "¿No tienes un token? Pídelo al administrador de tu organización.",
     welcomeNextStep: "Ahora dale un nombre a tu organización para terminar.",
     welcomeOrgNameTitle: "Nombre de la organización",
+    welcomeOrgNameWhy: "Este nombre creará tu organización. Podrás editarlo después.",
     welcomeChangeToken: "Usar otro token",
     creatingOrg: "Creando organización…",
     orgNameInvalid: "Escribe el nombre de la organización (mínimo 2 caracteres).",

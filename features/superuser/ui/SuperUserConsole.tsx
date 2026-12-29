@@ -8,6 +8,7 @@ import type { OwnerOnboardingToken } from "../utils/ownerToken";
 import { OrganizationDetailsDialog } from "./OrganizationDetailsDialog";
 import { CreateOrganizationDialog, EditOrganizationDialog } from "./OrganizationFormDialog";
 import { OwnerTokenGenerator } from "./OwnerTokenGenerator";
+import { RouteCurve } from "./RouteCurve";
 import { type SuperOrg, SuperUserOrganizations } from "./SuperUserOrganizations";
 import { SuperUserSection } from "./SuperUserSection";
 import { type SuperUserRow, SuperUserUsers } from "./SuperUserUsers";
@@ -66,38 +67,9 @@ export function SuperUserConsole({ email, organizations, users, tokens }: Props)
       <div className="mx-auto w-full max-w-5xl px-4 pb-[max(4rem,env(safe-area-inset-bottom,0px))] pt-5 md:px-8 md:pt-8">
         <section
           aria-labelledby="super-panel-title"
-          className="relative overflow-hidden rounded-[2rem] bg-surface-dark text-white"
+          className="relative overflow-hidden rounded-xl bg-surface-dark text-white"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 800 420"
-            preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute inset-0 size-full"
-          >
-            <g fill="none" stroke="currentColor" strokeWidth="1" className="text-white/10">
-              <path d="M-60 70 C 100 10 210 150 370 100 S 640 20 880 130" />
-              <path d="M-60 130 C 100 75 220 210 380 160 S 650 80 880 190" />
-              <path d="M-60 200 C 110 150 230 270 390 225 S 660 150 880 250" />
-              <path d="M-60 360 C 120 310 240 420 410 360 S 680 280 880 360" />
-            </g>
-            <path
-              d="M-20 318 C 130 270 200 352 342 282 S 590 196 840 268"
-              fill="none"
-              stroke="#ff6828"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-            <circle cx="342" cy="282" r="6.5" fill="#ff6828" />
-            <circle
-              cx="342"
-              cy="282"
-              r="16"
-              fill="none"
-              stroke="#ff6828"
-              strokeOpacity="0.35"
-              strokeWidth="2"
-            />
-          </svg>
+          <RouteCurve className="inset-0 size-full" />
 
           <div className="relative flex flex-col gap-7 p-6 sm:p-8 md:p-10">
             <div>
@@ -107,7 +79,7 @@ export function SuperUserConsole({ email, organizations, users, tokens }: Props)
               </p>
               <h1
                 id="super-panel-title"
-                className="mt-4 max-w-xl text-[2.35rem] font-semibold leading-[0.95] tracking-[-0.04em] text-white sm:text-5xl md:text-6xl"
+                className="mt-4 max-w-xl text-[clamp(2.5rem,8vw,4rem)] font-semibold leading-[0.95] tracking-tight text-white sm:text-4xl md:text-5xl"
               >
                 {t.superuser.panelTitle}
               </h1>
@@ -124,7 +96,7 @@ export function SuperUserConsole({ email, organizations, users, tokens }: Props)
                 const Icon = stat.icon;
                 return (
                   <div key={stat.label} className="bg-surface-dark px-4 py-3.5">
-                    <dt className="flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/45">
+                    <dt className="flex items-center gap-1.5 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white/80">
                       <Icon className="size-3.5" aria-hidden="true" />
                       {stat.label}
                     </dt>
@@ -163,7 +135,7 @@ export function SuperUserConsole({ email, organizations, users, tokens }: Props)
 
         <section
           aria-labelledby="super-session-title"
-          className="mt-10 flex flex-col gap-4 rounded-3xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+          className="mt-10 flex flex-col gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
         >
           <div>
             <h2 id="super-session-title" className="text-base font-semibold text-foreground">

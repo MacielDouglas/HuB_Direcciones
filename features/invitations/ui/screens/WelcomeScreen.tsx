@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
 import { accessTokenSchema } from "@/features/invitations/domain/access-token";
+import { RouteCurve } from "@/features/superuser/ui/RouteCurve";
 import { DeleteAccountButton } from "@/features/user/ui/components/DeleteAccountButton";
 import { resolveActionError } from "@/lib/action-error";
 import { useI18n } from "@/lib/i18n/I18nProvider";
@@ -124,8 +125,8 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
           </p>
         </div>
       </div>
-      <div className="mt-4 flex flex-col gap-2">
-        <LogoutButton className="min-h-11 rounded-full" />
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:gap-2">
+        <LogoutButton className="min-h-11 w-full sm:w-1/2 rounded-full" />
         <DeleteAccountButton userEmail={userEmail} />
       </div>
     </div>
@@ -142,38 +143,9 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-stretch">
         <section
           aria-labelledby="welcome-title"
-          className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-surface-dark p-6 text-white sm:p-8"
+          className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-surface-dark p-6 text-white sm:p-8"
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 500 500"
-            preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute inset-0 size-full"
-          >
-            <g fill="none" stroke="currentColor" strokeWidth="1" className="text-white/10">
-              <path d="M-40 90 C 80 30 180 150 300 100 S 460 40 560 120" />
-              <path d="M-40 170 C 90 110 190 230 310 180 S 470 120 560 200" />
-              <path d="M-40 400 C 100 340 210 450 340 390 S 480 330 560 400" />
-            </g>
-            <path
-              d="M40 420 C 120 370 160 430 230 320 S 350 250 450 110"
-              fill="none"
-              stroke="#ff6828"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeDasharray="2 10"
-            />
-            <circle cx="230" cy="320" r="7" fill="#ff6828" />
-            <circle
-              cx="230"
-              cy="320"
-              r="17"
-              fill="none"
-              stroke="#ff6828"
-              strokeOpacity="0.35"
-              strokeWidth="2"
-            />
-          </svg>
+          <RouteCurve width={500} height={500} className="inset-0 size-full" />
 
           <div className="relative">
             <p className="inline-flex items-center gap-2 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-brand">
@@ -215,7 +187,7 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
 
         <section
           aria-labelledby="welcome-form-title"
-          className="flex flex-col justify-between rounded-[2rem] border border-border bg-card p-5 sm:p-7"
+          className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 sm:p-7"
         >
           {successOrg ? (
             <div className="flex flex-col gap-5">
@@ -240,7 +212,7 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
                 type="button"
                 onClick={goToOrg}
                 autoFocus
-                className="min-h-12 w-full gap-2 rounded-full px-5 font-semibold active:scale-[0.98]"
+                className="min-h-12 w-full gap-2 rounded-full px-5 font-semibold active:scale-[0.98] justify-center"
               >
                 <ArrowRight className="size-4" aria-hidden="true" />
                 {t.invitations.goToOrg.replace("{orgName}", successOrg.name)}
@@ -325,7 +297,11 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
                         >
                           {orgNameError}
                         </p>
-                      ) : null}
+                      ) : (
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          {t.invitations.welcomeOrgNameWhy}
+                        </p>
+                      )}
                     </div>
                   </>
                 ) : (

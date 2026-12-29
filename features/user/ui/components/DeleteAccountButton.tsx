@@ -20,8 +20,11 @@ import { useI18n } from "@/lib/i18n/I18nProvider";
 import { deleteAccountAction } from "@/server/organization/delete-account.action";
 import { AlertTriangle, Loader2, Trash2 } from "lucide-react";
 import { isRedirectError } from "next/dist/client/components/redirect-error";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { toast } from "sonner";
+import { z } from "zod";
+
+const confirmEmailSchema = z.string().email();
 
 export function DeleteAccountButton({ userEmail }: { userEmail: string }) {
   const [isLoading, setIsLoading] = useState(false);
@@ -29,7 +32,9 @@ export function DeleteAccountButton({ userEmail }: { userEmail: string }) {
   const [open, setOpen] = useState(false);
   const { t } = useI18n();
 
-  const isConfirmed = confirmText === userEmail;
+  // Validação Zod: o email digitado deve corresponder ao email da conta
+  const emailValidation = useMemo(() => confirmEmailSchema.safeParse(confirmText), [confirmText]);
+  const isConfirmed = emailValidation.success && confirmText === userEmail;
 
   async function handleDelete() {
     if (!isConfirmed) return;

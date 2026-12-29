@@ -61,6 +61,8 @@ export type I18nDictionary = {
       addressFields: string;
       gpsFields: string;
       imageField: string;
+      welcome: string;
+      superAdmin: string;
       demo: string;
     };
   };
@@ -128,6 +130,7 @@ export type I18nDictionary = {
     loginError: string;
     chooseLanguage: string;
     demoButton: string;
+    afterLoginHint: string;
   };
   demo: {
     badge: string;
@@ -235,6 +238,10 @@ export type I18nDictionary = {
     eventsToday: string;
     cardsAddresses: string;
     goToCards: string;
+    organizationSection: string;
+    orgSubtitle: string;
+    noCardsTitle: string;
+    noCardsDescription: string;
     nextMeeting: {
       title: string;
       partsCount: string;
@@ -660,6 +667,7 @@ export type I18nDictionary = {
     welcomeNeedHelp: string;
     welcomeNextStep: string;
     welcomeOrgNameTitle: string;
+    welcomeOrgNameWhy: string;
     welcomeChangeToken: string;
     creatingOrg: string;
     orgNameInvalid: string;
