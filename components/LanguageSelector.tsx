@@ -53,8 +53,10 @@ export function LanguageSelector({
               className,
             )}
           >
-            <Languages className="size-4 size-4 aria-hidden" />
-            <span className="ml-1.5 text-white/90 uppercase">{locale.toUpperCase()}</span>
+            <Languages className="size-4 aria-hidden" />
+            <span className="ml-1.5 text-stone-700 dark:text-stone-200 uppercase">
+              {locale.toUpperCase()}
+            </span>
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>

@@ -56,7 +56,7 @@ export default function LoginButton() {
   return (
     <Button
       onClick={() => handleClick()}
-      className="h-11 w-full rounded-full bg-[#D05523] text-white font-medium text-base shadow-lg shadow-[#D05523]/30 transition-all active:scale-[0.95] hover:bg-[#C44917] hover:shadow-[#C44917]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D05523] disabled:opacity-70 disabled:shadow-none animate-fade-in-up"
+      className="h-11 w-full rounded-full bg-stone-100 text-stone-700 dark:bg-stone-900 dark:text-stone-100 font-medium text-base shadow-lg shadow-stone-400/30 transition-all active:scale-[0.95] hover:bg-stone-200 hover:shadow-[#C44917]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-700 disabled:opacity-70 disabled:shadow-none animate-fade-in-up"
       style={{ animationDelay: "0.5s" }}
       disabled={loading}
     >
