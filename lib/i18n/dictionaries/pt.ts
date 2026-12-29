@@ -121,7 +121,7 @@ const ptBR: I18nDictionary = {
   },
   login: {
     title: "Entrar",
-    welcome: "Acesse sua organização",
+    welcome: "Bem-vindo a Direcciones",
     withGoogle: "Para começar, entre com sua conta Google.",
     loginDescription: "Acesse sua conta de forma rápida e segura.",
     loginWithGoogle: "Entrar com o Google",

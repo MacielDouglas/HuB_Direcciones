@@ -40,6 +40,10 @@ yarn-error.log*
 # opencode
 .opencode/
 
+# opencode skills (cache local de skills instaladas)
+.agents/
+skills-lock.json
+
 # arquivos temporários
 scratch-test.tsx
 

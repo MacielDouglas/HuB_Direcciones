@@ -291,35 +291,193 @@
     font-size: 16px; /* iOS não faz zoom se >= 16px */
   }
 
-  /* Animação orgânica de flutuação para elementos decorativos do fundo */
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0) scale(1);
-    }
-    50% {
-      transform: translateY(-20px) scale(1.05);
+  /* ── Login: cartaz editorial com mapa de rota ───────────────────── */
+  .login-root {
+    --login-panel: #18130f;
+    --login-panel-ink: #f4eee5;
+  }
+
+  .dark .login-root {
+    --login-panel: #0a0806;
+  }
+
+  .login-panel {
+    background-color: var(--login-panel);
+  }
+
+  .login-map-line,
+  .login-map-avenue {
+    fill: none;
+    stroke: var(--login-panel-ink);
+  }
+
+  .login-map-line {
+    stroke-opacity: 0.13;
+    stroke-width: 1;
+  }
+
+  .login-map-avenue {
+    stroke-opacity: 0.24;
+    stroke-width: 2;
+  }
+
+  .login-map-block {
+    fill: var(--login-panel-ink);
+    fill-opacity: 0.055;
+  }
+
+  .login-map-park {
+    fill: var(--login-panel-ink);
+    fill-opacity: 0.07;
+  }
+
+  .login-map-pond {
+    fill: var(--login-panel-ink);
+    fill-opacity: 0.1;
+  }
+
+  .login-map-tree {
+    fill: var(--login-panel-ink);
+    fill-opacity: 0.16;
+  }
+
+  .login-map-label {
+    fill: var(--login-panel-ink);
+    fill-opacity: 0.5;
+    font-family: var(--font-inconsolata), ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .login-route {
+    fill: none;
+    stroke: #ff6828;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .login-pin {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: login-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .login-pin-1 {
+    animation-delay: 420ms;
+  }
+
+  .login-pin-2 {
+    animation-delay: 560ms;
+  }
+
+  .login-pin-3 {
+    animation-delay: 700ms;
+  }
+
+  .login-pin-4 {
+    animation-delay: 900ms;
+  }
+
+  .login-pin-solid {
+    fill: var(--login-panel-ink);
+    stroke: var(--login-panel);
+    stroke-width: 2;
+  }
+
+  .login-pin-hollow {
+    fill: var(--login-panel);
+    stroke: var(--login-panel-ink);
+    stroke-width: 2.6;
+  }
+
+  .login-pin-dashed {
+    fill: var(--login-panel);
+    stroke: var(--login-panel-ink);
+    stroke-width: 2.4;
+    stroke-dasharray: 4 4.2;
+  }
+
+  .login-pin-check {
+    fill: none;
+    stroke: var(--login-panel);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .login-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.5;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  .login-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(120% 95% at 62% 40%, transparent 42%, rgba(0, 0, 0, 0.5) 100%);
+  }
+
+  .login-dest {
+    animation: login-pop 640ms cubic-bezier(0.22, 1, 0.36, 1) 1150ms both;
+  }
+
+  .login-enter {
+    animation: login-rise 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .login-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.3px var(--foreground);
+  }
+
+  @supports not (-webkit-text-stroke: 1px #000) {
+    .login-outline {
+      color: var(--foreground);
     }
   }
 
-  .animate-float {
-    animation: float var(--animate-duration, 8s) ease-in-out infinite;
+  @media (min-width: 1024px) {
+    .login-outline {
+      -webkit-text-stroke-width: 2px;
+    }
   }
 
-  /* Animação de entrada com fade e slide up para elementos da página de login */
-  @keyframes fadeInUp {
-    0% {
+  @keyframes login-pop {
+    from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: scale(0.4);
     }
-    100% {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes login-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
       opacity: 1;
       transform: translateY(0);
     }
   }
 
-  .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-    opacity: 0;
+  @media (prefers-reduced-motion: reduce) {
+    .login-pin,
+    .login-dest,
+    .login-enter {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
   }
 }

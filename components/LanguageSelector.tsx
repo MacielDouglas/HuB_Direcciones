@@ -49,14 +49,12 @@ export function LanguageSelector({
             aria-expanded={isCompactOpen}
             onClick={() => setIsCompactOpen((prev) => !prev)}
             className={cn(
-              "inline-flex items-center justify-center w-fit min-h-11 rounded-full border border-white/15 bg-white/10 px-3 py-1 backdrop-blur-sm text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+              "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-input px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:focus-visible:outline-brand",
               className,
             )}
           >
-            <Languages className="size-4 aria-hidden" />
-            <span className="ml-1.5 text-stone-700 dark:text-stone-200 uppercase">
-              {locale.toUpperCase()}
-            </span>
+            <Languages className="size-4" aria-hidden="true" />
+            <span className="uppercase">{locale.toUpperCase()}</span>
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>

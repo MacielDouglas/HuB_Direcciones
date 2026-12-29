@@ -7,54 +7,34 @@ export default async function LoginLoading() {
     <div
       aria-label={t.common.loadingLabels.login}
       aria-busy="true"
-      className="relative flex min-h-dvh w-full flex-col items-center justify-center bg-background px-4 pt-[max(1.5rem,env(safe-area-inset-top,0px))] pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] dark:bg-[#000000] overflow-hidden"
+      className="login-root relative flex min-h-dvh flex-col bg-background lg:grid lg:grid-cols-12"
     >
-      {/* Elementos orgânicos flutuantes no loading */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div
-          className="absolute top-[-10%] left-[-10%] w-[400px] h-[400px] rounded-full bg-brand/10 blur-[120px] animate-float"
-          style={{ animationDuration: "8s", animationDelay: "0s" }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute bottom-[-10%] right-[-10%] w-[350px] h-[350px] rounded-full bg-brand/5 blur-[100px] animate-float"
-          style={{ animationDuration: "10s", animationDelay: "2s" }}
-          aria-hidden="true"
-        />
+      <div className="absolute inset-x-0 top-0 z-30 flex items-center justify-between pl-5 pr-5 pt-[calc(env(safe-area-inset-top,0px)+0.9rem)] sm:pl-8 sm:pr-8 lg:pl-12 lg:pr-6 lg:pt-[calc(env(safe-area-inset-top,0px)+1.75rem)] xl:pl-20 xl:pr-8">
+        <div className="flex items-center gap-2.5">
+          <Skeleton className="size-9 rounded-[10px] bg-white/15 lg:bg-muted" />
+          <Skeleton className="h-4 w-24 bg-white/15 lg:bg-muted" />
+        </div>
+        <div className="flex items-center gap-2">
+          <Skeleton className="size-11 rounded-full bg-white/10" />
+          <Skeleton className="h-11 w-[4.4rem] rounded-full bg-white/10" />
+        </div>
       </div>
 
-      <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-6 text-center">
-        <header className="flex flex-col items-center gap-3">
-          <Skeleton
-            className="size-24 rounded-3xl bg-brand animate-fade-in-up"
-            style={{ animationDelay: "0.1s" }}
-          />
-          <div className="flex flex-col items-center gap-2">
-            <Skeleton
-              className="h-10 w-60 bg-muted animate-fade-in-up"
-              style={{ animationDelay: "0.2s" }}
-            />
-            <Skeleton
-              className="h-5 w-64 bg-muted animate-fade-in-up"
-              style={{ animationDelay: "0.3s" }}
-            />
+      <div className="relative lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:min-h-dvh">
+        <div className="login-panel relative h-[clamp(15.5rem,46svh,92vw)] overflow-hidden rounded-b-[28px] lg:absolute lg:inset-0 lg:h-auto lg:rounded-none">
+          <Skeleton className="absolute left-1/2 top-1/2 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/25" />
+        </div>
+      </div>
+
+      <div className="relative z-10 flex flex-1 flex-col px-5 pb-[calc(env(safe-area-inset-bottom,0px)+1.75rem)] pt-14 sm:px-8 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:min-h-dvh lg:justify-center lg:px-12 lg:pb-16 lg:pt-32 xl:px-20">
+        <div className="w-full max-w-[30rem] lg:max-w-[44rem]">
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-[clamp(2.35rem,11.3vw,3.4rem)] w-[60%] rounded-lg bg-muted" />
+            <Skeleton className="h-[clamp(2.35rem,11.3vw,3.4rem)] w-[82%] rounded-lg bg-muted" />
           </div>
-        </header>
-
-        <Skeleton
-          className="h-11 w-full rounded-full bg-brand animate-fade-in-up"
-          style={{ animationDelay: "0.4s" }}
-        />
-
-        <div className="flex w-full flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:justify-center">
-          <Skeleton
-            className="h-11 w-full rounded-full bg-muted/50 sm:w-36 animate-fade-in-up"
-            style={{ animationDelay: "0.5s" }}
-          />
-          <Skeleton
-            className="h-11 w-full rounded-full bg-muted/50 sm:w-28 animate-fade-in-up"
-            style={{ animationDelay: "0.6s" }}
-          />
+          <Skeleton className="mt-6 h-5 w-[72%] max-w-[18rem] rounded-md bg-muted" />
+          <Skeleton className="mt-8 h-14 w-full max-w-[21.5rem] rounded-full bg-brand/80 lg:h-16 lg:max-w-[23rem]" />
+          <Skeleton className="mt-4 h-5 w-44 rounded-md bg-muted/70" />
         </div>
       </div>
     </div>

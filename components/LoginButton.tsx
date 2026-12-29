@@ -55,9 +55,10 @@ export default function LoginButton() {
 
   return (
     <Button
+      type="button"
       onClick={() => handleClick()}
-      className="h-11 w-full rounded-full bg-stone-100 text-stone-700 dark:bg-stone-900 dark:text-stone-100 font-medium text-base shadow-lg shadow-stone-400/30 transition-all active:scale-[0.95] hover:bg-stone-200 hover:shadow-[#C44917]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-700 disabled:opacity-70 disabled:shadow-none animate-fade-in-up"
-      style={{ animationDelay: "0.5s" }}
+      aria-busy={loading}
+      className="h-14 w-full touch-manipulation rounded-full bg-brand px-4 text-base font-semibold text-brand-foreground transition-[transform,opacity] duration-150 ease-out hover:opacity-95 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:focus-visible:outline-brand disabled:opacity-70 disabled:active:scale-100"
       disabled={loading}
     >
       {loading ? (
@@ -67,9 +68,12 @@ export default function LoginButton() {
         </>
       ) : (
         <>
-          <div className="flex items-center justify-center w-6 h-6 rounded-full bg-white/20">
-            <GoogleIcon className="size-5 mr-0" />
-          </div>
+          <span
+            className="grid size-8 shrink-0 place-items-center rounded-full bg-white"
+            aria-hidden="true"
+          >
+            <GoogleIcon className="size-[18px]" />
+          </span>
           {t.login.loginWithGoogle}
         </>
       )}

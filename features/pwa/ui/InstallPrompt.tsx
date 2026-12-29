@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { Download } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 type BeforeInstallPromptEvent = Event & {
@@ -76,6 +77,7 @@ type ManualContext = "webview" | "dev" | "android";
 
 export function InstallPrompt() {
   const { t } = useI18n();
+  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [installed, setInstalled] = useState(false);
   const [never, setNever] = useState(false);
@@ -171,7 +173,8 @@ export function InstallPrompt() {
     setNever(true);
   };
 
-  if (!mounted || installed || never || snoozed) return null;
+  // Nunca interromper a abertura do app: instalação só depois do login.
+  if (!mounted || installed || never || snoozed || pathname === "/login") return null;
 
   const canInstall = deferred !== null;
 

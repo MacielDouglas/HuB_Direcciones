@@ -5,6 +5,8 @@
       "node_modules",
       ".next",
       ".opencode",
+      ".agents",
+      ".github/modernize",
       "out",
       "build",
       "next-env.d.ts",
@@ -12,7 +14,8 @@
       "public/workbox-*.js",
       "public/worker-*.js",
       "public/swe-worker-*.js",
-      "public/fallback-*.js"
+      "public/fallback-*.js",
+      "skills-lock.json"
     ],
     "ignoreUnknown": true
   },

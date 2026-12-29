@@ -1,11 +1,11 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { LOCALE_COOKIE_NAME, LOCALE_STORAGE_KEY } from "./config";
 import { dictionaries } from "./dictionaries";
 import type { I18nDictionary, Locale } from "./types";
 
-export const LOCALE_STORAGE_KEY = "direcciones.locale";
-export const LOCALE_COOKIE_NAME = "direcciones.locale";
+export { LOCALE_COOKIE_NAME, LOCALE_STORAGE_KEY } from "./config";
 
 export function isLocale(value: string | null): value is Locale {
   return value === "pt" || value === "es";

@@ -1,6 +1,14 @@
 import { describe, expect, it } from "bun:test";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-describe("Login page - design premiado sem card", () => {
+async function loginPageSource(): Promise<string> {
+  const dir = dirname(fileURLToPath(import.meta.url));
+  return readFileSync(join(dir, "..", "page.tsx"), "utf8");
+}
+
+describe("Login page - cartaz editorial com mapa de rota", () => {
   it("deve exportar generateMetadata", async () => {
     const mod = await import("@/app/(public)/login/page");
     expect(mod.generateMetadata).toBeDefined();
@@ -13,37 +21,57 @@ describe("Login page - design premiado sem card", () => {
     expect(typeof mod.default).toBe("function");
   });
 
-  it("não deve usar imagem de background (street.webp)", async () => {
-    const mod = await import("@/app/(public)/login/page");
-    const sourceCode = mod.default.toString();
+  it("não deve usar imagem de background (street.webp) nem next/image", async () => {
+    const sourceCode = await loginPageSource();
     expect(sourceCode).not.toContain("street.webp");
     expect(sourceCode).not.toContain("next/image");
   });
 
-  it("não deve usar card (sem bg-card, sem backdrop-blur, sem border como card)", async () => {
-    const mod = await import("@/app/(public)/login/page");
-    const sourceCode = mod.default.toString();
-    expect(sourceCode).not.toContain("bg-card");
+  it("não deve usar blobs flutuantes, vidro ou card genérico", async () => {
+    const sourceCode = await loginPageSource();
+    expect(sourceCode).not.toContain("animate-float");
     expect(sourceCode).not.toContain("backdrop-blur");
-    // border só pode aparecer no LanguageSelector/LinkDemo, não como card container
-    expect(sourceCode).not.toContain("border border-input");
-    expect(sourceCode).not.toContain("rounded-lg border");
+    expect(sourceCode).not.toContain("bg-card");
+    expect(sourceCode).not.toContain("blur-[120px]");
   });
 
-  it("deve usar fundo com cor de marca emocional (gradiente orgânico com brand)", async () => {
-    const mod = await import("@/app/(public)/login/page");
-    const sourceCode = mod.default.toString();
-    // Não pode ser bg-stone-950 (fundo escuro morto)
-    expect(sourceCode).not.toContain("bg-stone-950");
-    // Deve ter cor de marca no fundo (gradiente orgânico)
-    expect(sourceCode).toContain("bg-brand");
-    // Deve ter elementos flutuantes (animação emocional)
-    expect(sourceCode).toContain("animate-float");
+  it("deve usar o mapa de rota desenhado em SVG como peça central", async () => {
+    const sourceCode = await loginPageSource();
+    expect(sourceCode).toContain("preserveAspectRatio");
+    expect(sourceCode).toContain("login-route");
+    expect(sourceCode).toContain("login-pin");
   });
 
-  it("deve definir themeColor claro (branco) e dark via CSS", async () => {
+  it("deve compor a página com os controles reais de login, demo, idioma e tema", async () => {
+    const sourceCode = await loginPageSource();
+    expect(sourceCode).toContain("LoginButton");
+    expect(sourceCode).toContain("LinkDemo");
+    expect(sourceCode).toContain("LanguageSelector");
+    expect(sourceCode).toContain("DarkModeButton");
+    expect(sourceCode).toContain("t.login.welcome");
+    expect(sourceCode).toContain("t.login.withGoogle");
+  });
+
+  it("deve respeitar as áreas seguras (safe-area-inset) em topo e base", async () => {
+    const sourceCode = await loginPageSource();
+    expect(sourceCode).toContain("env(safe-area-inset-top");
+    expect(sourceCode).toContain("env(safe-area-inset-bottom");
+  });
+
+  it("deve saudar com o nome da marca em português e espanhol", async () => {
+    const { dictionaries } = await import("@/lib/i18n/dictionaries");
+    expect(dictionaries.pt.login.welcome).toBe("Acesso ao Direcciones");
+    expect(dictionaries.es.login.welcome).toBe("Acceso a Direcciones");
+  });
+
+  it("deve definir themeColor claro e escuro coerentes com o tema do app", async () => {
     const mod = await import("@/app/(public)/login/page");
     expect(mod.viewport).toBeDefined();
-    expect(mod.viewport.themeColor).toBe("#ffffff");
+    expect(JSON.stringify(mod.viewport.themeColor)).toBe(
+      JSON.stringify([
+        { media: "(prefers-color-scheme: light)", color: "#faf8f5" },
+        { media: "(prefers-color-scheme: dark)", color: "#161310" },
+      ]),
+    );
   });
 });
