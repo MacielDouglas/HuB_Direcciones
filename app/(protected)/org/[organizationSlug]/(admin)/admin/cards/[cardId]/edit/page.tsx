@@ -21,7 +21,7 @@ export default async function CardEditPage({ params }: Props) {
   if (!org) redirect("/organizations");
 
   const canManage = await canManageCards(session.user.id, org.id);
-  if (!canManage) redirect(`/org/${organizationSlug}`);
+  if (!canManage) redirect(`/org/${organizationSlug}/home`);
 
   return (
     <div className="mx-auto w-full max-w-3xl">

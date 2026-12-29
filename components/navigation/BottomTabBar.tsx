@@ -80,8 +80,14 @@ export function BottomTabBar({ orgSlug }: BottomTabBarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
 
+  const homeHref = `/org/${orgSlug}/home`;
+
   const isActive = (href: string) => {
-    if (href === "/") return pathname === "/" || pathname === `/org/${orgSlug}`;
+    if (href === "/") {
+      return (
+        pathname === "/" || pathname === `/org/${orgSlug}` || pathname === `/org/${orgSlug}/home`
+      );
+    }
     return pathname.startsWith(`/org/${orgSlug}${href}`);
   };
 
@@ -102,7 +108,7 @@ export function BottomTabBar({ orgSlug }: BottomTabBarProps) {
           return (
             <li key={id} className="min-w-0 flex-1">
               <Link
-                href={href === "/" ? "/" : `/org/${orgSlug}${href}`}
+                href={href === "/" ? homeHref : `/org/${orgSlug}${href}`}
                 onClick={() => vibrate("light")}
                 aria-current={active ? "page" : undefined}
                 className={cn(

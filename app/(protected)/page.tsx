@@ -1,6 +1,4 @@
-import { HomeDashboard } from "@/features/home/ui/HomeDashboard";
-import { WelcomeScreen } from "@/features/invitations/ui/screens/WelcomeScreen";
-import SuperUserPanel from "@/features/superuser/ui/SuperUserPanel";
+import { resolvePostLoginRoute } from "@/domains/auth/post-login-route";
 import { getServerDictionary } from "@/lib/i18n/server";
 import { getCurrentUser } from "@/server/users";
 import type { Metadata } from "next";
@@ -13,42 +11,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   const data = await getCurrentUser();
-  const t = await getServerDictionary();
+  if (!data) redirect("/login");
 
-  if (!data) {
-    redirect("/login");
-  }
-
-  if (data.isSuperUser) {
-    return (
-      <main className="w-full overflow-y-auto">
-        <SuperUserPanel email={data.user.email} />
-      </main>
-    );
-  }
-
-  const { session, activeOrganization: organization, memberRole } = data;
-
-  return (
-    <main className="w-full overflow-y-auto">
-      {organization ? (
-        <HomeDashboard
-          organizationId={organization.id}
-          organizationSlug={organization.slug}
-          personId={data.person.id}
-          userName={data.person.name}
-          isAdminOrOwner={organization && ["admin", "owner"].includes(memberRole?.role ?? "")}
-        />
-      ) : (
-        <div className="mx-auto max-w-3xl px-4 py-10 text-center md:py-14">
-          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-            {t.home.welcome} <span className="text-brand">{session.user.name}</span>
-          </h1>
-          <div className="mt-6 space-y-4">
-            <WelcomeScreen userEmail={session.user.email} />
-          </div>
-        </div>
-      )}
-    </main>
+  redirect(
+    resolvePostLoginRoute({
+      isSuperUser: data.isSuperUser,
+      hasPerson: Boolean(data.person),
+      organizationSlug: data.activeOrganization?.slug,
+    }),
   );
 }

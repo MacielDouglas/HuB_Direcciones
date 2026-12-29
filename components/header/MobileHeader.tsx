@@ -21,10 +21,16 @@ import { Button } from "../ui/button";
 interface MenuMobileProps {
   role?: Role | null;
   orgSlug?: string;
+  homeHref?: string;
   sessionExpiresAt?: string | Date;
 }
 
-export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMobileProps) {
+export default function MobileHeader({
+  role,
+  orgSlug,
+  homeHref,
+  sessionExpiresAt,
+}: MenuMobileProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -234,7 +240,12 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
               >
                 <ul className="flex flex-col gap-1 px-3">
                   <li>
-                    <MenuItem item={homeItem} orgSlug={orgSlug ?? ""} onSelect={closeMenu} />
+                    <MenuItem
+                      item={homeItem}
+                      orgSlug={orgSlug ?? ""}
+                      homeHref={homeHref}
+                      onSelect={closeMenu}
+                    />
                   </li>
 
                   {restItems.length > 0 && (
@@ -243,7 +254,12 @@ export default function MobileHeader({ role, orgSlug, sessionExpiresAt }: MenuMo
 
                   {restItems.map((item) => (
                     <li key={item.id}>
-                      <MenuItem item={item} orgSlug={orgSlug ?? ""} onSelect={closeMenu} />
+                      <MenuItem
+                        item={item}
+                        orgSlug={orgSlug ?? ""}
+                        homeHref={homeHref}
+                        onSelect={closeMenu}
+                      />
                     </li>
                   ))}
                 </ul>

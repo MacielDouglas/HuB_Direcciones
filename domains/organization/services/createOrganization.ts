@@ -1,11 +1,14 @@
+import {
+  accessTokenSchema,
+  isAccessTokenExpired,
+} from "@/features/invitations/domain/access-token";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
-import { z } from "zod";
 import { createOrganizationByNameSchema } from "../schemas/organization.schema";
 import { createSlug } from "../utils/createSlug";
 
 const createOrganizationInputSchema = createOrganizationByNameSchema.extend({
-  token: z.string().min(1, "Se requiere un token de acceso."),
+  token: accessTokenSchema,
 });
 
 interface CreateOrganizationContext {
@@ -29,7 +32,7 @@ export async function createOrganizationService(
   if (invite.usedAt) {
     throw new Error("Este token ya fue utilizado.");
   }
-  if (invite.expiresAt < new Date()) {
+  if (isAccessTokenExpired(invite.expiresAt)) {
     throw new Error("Este token expiró.");
   }
 
@@ -65,6 +68,8 @@ export async function createOrganizationService(
   });
 
   revalidatePath("/");
+  revalidatePath("/super/admin");
+  revalidatePath(`/org/${slug}/home`);
 
   return organization;
 }

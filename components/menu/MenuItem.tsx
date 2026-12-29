@@ -9,10 +9,11 @@ import { NavLink } from "../ui/NavLink";
 type Props = {
   item: Item;
   orgSlug: string;
+  homeHref?: string;
   onSelect: () => void;
 };
 
-export default function MenuItem({ item, orgSlug, onSelect }: Props) {
+export default function MenuItem({ item, orgSlug, homeHref, onSelect }: Props) {
   const { t } = useI18n();
   const pathname = usePathname();
   const Icon = item.icon;
@@ -20,16 +21,20 @@ export default function MenuItem({ item, orgSlug, onSelect }: Props) {
 
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
   const orgBase = `/org/${orgSlug}`;
-  const active =
-    item.href === "/"
-      ? cleanPath === "/" || cleanPath === orgBase
-      : cleanPath === `${orgBase}${item.href}` || cleanPath.startsWith(`${orgBase}${item.href}/`);
+  const isHome = item.id === "home" || item.href === "/";
+  const resolvedHomeHref = homeHref ?? (orgSlug ? `${orgBase}/home` : "/");
+  const href = isHome ? resolvedHomeHref : orgSlug ? `${orgBase}${item.href}` : item.href;
+  const active = isHome
+    ? cleanPath === resolvedHomeHref ||
+      cleanPath === "/" ||
+      (Boolean(orgSlug) && (cleanPath === orgBase || cleanPath === `${orgBase}/home`))
+    : cleanPath === href || cleanPath.startsWith(`${href}/`);
   // Reuniões acende no azul do módulo (igual à tab bar); o resto no laranja.
   const meeting = item.accent === "meeting";
 
   return (
     <NavLink
-      href={item.href === "/" && !orgSlug ? "/" : `${orgBase}${item.href}`}
+      href={href}
       onClick={onSelect}
       aria-current={active ? "page" : undefined}
       className={cn(

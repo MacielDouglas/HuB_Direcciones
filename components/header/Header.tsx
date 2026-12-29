@@ -28,6 +28,11 @@ export default async function Header({
 }: HeaderProps) {
   const t = await getServerDictionary();
   const showControls = Boolean(organization?.slug) || isSuperUser || hasPerson;
+  const homeHref = isSuperUser
+    ? "/super/admin"
+    : organization?.slug
+      ? `/org/${organization.slug}/home`
+      : "/welcome";
 
   return (
     // Padrão app nativo: gruda no topo do viewport (top-0) e o próprio
@@ -47,7 +52,7 @@ export default async function Header({
         <div className="flex min-w-0 items-center gap-2.5">
           {showControls ? (
             <NavLink
-              href="/"
+              href={homeHref}
               className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               aria-label={t.header.goToHome}
             >
@@ -63,6 +68,7 @@ export default async function Header({
           <MobileHeader
             role={role ?? null}
             orgSlug={organization?.slug}
+            homeHref={homeHref}
             sessionExpiresAt={session.expiresAt}
           />
         )}

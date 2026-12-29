@@ -21,7 +21,7 @@ export default async function TenantLayout({ children, params }: Props) {
   const isSuperUser = data.isSuperUser;
 
   if (!isSuperUser) {
-    if (!data.person?.organizationId) redirect("/");
+    if (!data.person?.organizationId) redirect("/welcome");
 
     if (data.person.organizationId !== organization.id) {
       notFound();

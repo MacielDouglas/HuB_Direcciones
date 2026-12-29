@@ -30,7 +30,7 @@ export default async function GestaoPage({ params }: Props) {
 
   const role = data.memberRole?.role;
   if (!data.isSuperUser && (!role || !["admin", "owner"].includes(role))) {
-    redirect(`/org/${organizationSlug}`);
+    redirect(`/org/${organizationSlug}/home`);
   }
 
   const [persons, tokens] = await Promise.all([

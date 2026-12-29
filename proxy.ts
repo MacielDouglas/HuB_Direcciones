@@ -30,6 +30,7 @@ export function proxy(req: NextRequest): NextResponse {
 
   const requestHeaders = new Headers(req.headers);
   requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("x-pathname", req.nextUrl.pathname);
 
   const hasSession =
     req.cookies.has("better-auth.session_token") ||

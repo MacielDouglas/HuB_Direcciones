@@ -27,7 +27,7 @@ export default async function AdminPage({ params }: Props) {
 
   const role = data.memberRole?.role;
   if (!data.isSuperUser && (!role || !["admin", "owner"].includes(role))) {
-    redirect(`/org/${organizationSlug}`);
+    redirect(`/org/${organizationSlug}/home`);
   }
 
   const isOwner = role === "owner" || data.isSuperUser;

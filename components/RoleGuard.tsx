@@ -12,5 +12,6 @@ interface RoleGuardProps {
 
 export default function RoleGuard({ minRole, role, children }: RoleGuardProps) {
   if (!role || !canAccess(role, minRole)) redirect("/");
+
   return <>{children}</>;
 }

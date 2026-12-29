@@ -23,7 +23,7 @@ export default async function AdminSavedTextsPage({ params }: Props) {
 
   const role = session.memberRole?.role;
   if (!session.isSuperUser && (!role || !["admin", "owner"].includes(role))) {
-    redirect(`/org/${organizationSlug}`);
+    redirect(`/org/${organizationSlug}/home`);
   }
 
   const organization = await getOrganizationBySlug(organizationSlug);

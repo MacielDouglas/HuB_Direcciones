@@ -21,7 +21,7 @@ export default async function AdminLayout({
   try {
     await requireOrgAdminOrOwner(org.id);
   } catch {
-    redirect(`/org/${organizationSlug}`);
+    redirect(`/org/${organizationSlug}/home`);
   }
 
   return (

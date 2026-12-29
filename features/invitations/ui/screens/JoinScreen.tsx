@@ -28,7 +28,7 @@ export function JoinScreen({ token }: { token: string }) {
 
       // Redireciona para a página da organização após 1.5s
       setTimeout(() => {
-        router.push(`/org/${org.slug}`);
+        router.push(`/org/${org.slug}/home`);
         router.refresh();
       }, 1500);
     } catch (e) {

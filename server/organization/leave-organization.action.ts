@@ -26,5 +26,5 @@ export async function leaveOrganizationAction(organizationId: string) {
     data: { userId: null, lastActiveAt: new Date() },
   });
 
-  redirect("/");
+  redirect("/welcome");
 }

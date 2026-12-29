@@ -19,7 +19,7 @@ export default async function CardsPage({ params }: Props) {
   if (!org) redirect("/organizations");
 
   const canManage = await canManageCards(session.user.id, org.id);
-  if (!canManage) redirect(`/org/${organizationSlug}`);
+  if (!canManage) redirect(`/org/${organizationSlug}/home`);
 
   return (
     <>

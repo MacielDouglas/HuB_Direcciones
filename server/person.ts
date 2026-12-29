@@ -1,29 +1,15 @@
 "use server";
 
-import { randomInt } from "node:crypto";
 import type { Role } from "@/domains/member/types/role.types";
+import { accessTokenExpiry } from "@/features/invitations/domain/access-token";
 import { prisma } from "@/lib/prisma";
+import { generateUniqueAccessToken } from "@/server/access-token";
 import { getCurrentUser, requireOrgAdminOrOwner } from "@/server/users";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 const canManageRequester = (role: string | undefined | null) =>
   role === "owner" || role === "admin";
-
-const INVITE_TOKEN_VALIDITY_MS = 1000 * 60 * 60 * 24 * 3; // 72 horas
-
-// Token numérico de 6 dígitos, sem colisão com tokens existentes.
-async function generateNumericInviteToken(): Promise<string> {
-  for (let attempt = 0; attempt < 10; attempt++) {
-    const candidate = String(randomInt(100000, 1000000));
-    const existing = await prisma.inviteToken.findUnique({
-      where: { token: candidate },
-      select: { id: true },
-    });
-    if (!existing) return candidate;
-  }
-  throw new Error("No se pudo generar un token único. Intenta nuevamente.");
-}
 
 // ✅ Atualizar o papel de una persona na organização
 export const updatePersonRole = async (
@@ -234,8 +220,8 @@ export const createOrgPersonAction = async (organizationId: string, name: string
         role: "member",
         createdByPersonId: currentUser.person.id,
         personId: newPerson.id,
-        token: await generateNumericInviteToken(),
-        expiresAt: new Date(Date.now() + INVITE_TOKEN_VALIDITY_MS),
+        token: await generateUniqueAccessToken(),
+        expiresAt: accessTokenExpiry(),
       },
     });
 
@@ -284,8 +270,8 @@ export const regeneratePersonInviteAction = async (
         role: "member",
         createdByPersonId: currentUser.person.id,
         personId,
-        token: await generateNumericInviteToken(),
-        expiresAt: new Date(Date.now() + INVITE_TOKEN_VALIDITY_MS),
+        token: await generateUniqueAccessToken(),
+        expiresAt: accessTokenExpiry(),
       },
     });
   });

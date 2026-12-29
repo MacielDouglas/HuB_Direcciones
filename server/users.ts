@@ -181,6 +181,16 @@ export async function requireOrgAdminOrOwner(organizationId: string): Promise<Au
   return data;
 }
 
+// ✅ Helper central — exige super usuário autenticado (painel global)
+export async function requireSuperUser(): Promise<AuthContext> {
+  const data = await getCurrentUser();
+  const role: AppRole | null = data?.isSuperUser ? "superuser" : (data?.memberRole?.role ?? null);
+  if (!data || !role || !canAccess(role, "superuser")) {
+    throw new Error("No autorizado.");
+  }
+  return data;
+}
+
 // ✅ Helper central — exige role mínimo na organização ativa (Super User fica isento)
 export async function requireRole(required: AppRole): Promise<AuthContext> {
   const data = await requireAuthContext();

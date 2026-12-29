@@ -1,3 +1,4 @@
+import { resolvePostLoginRoute } from "@/domains/auth/post-login-route";
 import { getServerDictionary } from "@/lib/i18n/server";
 import { getOrganizations } from "@/server/organization/organization.queries";
 import { getCurrentUser } from "@/server/users";
@@ -14,7 +15,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function OrganizationsPage() {
   const [data, t] = await Promise.all([getCurrentUser(), getServerDictionary()]);
   if (!data) redirect("/login");
-  if (!data.isSuperUser) redirect("/");
+  if (!data.isSuperUser) {
+    redirect(
+      resolvePostLoginRoute({
+        isSuperUser: false,
+        hasPerson: Boolean(data.person),
+        organizationSlug: data.activeOrganization?.slug,
+      }),
+    );
+  }
 
   const organizations = await getOrganizations();
 
@@ -31,7 +40,7 @@ export default async function OrganizationsPage() {
           organizations.map((org) => (
             <Link
               key={org.id}
-              href={`/org/${org.slug}`}
+              href={`/org/${org.slug}/home`}
               className="group flex min-h-16 items-center justify-between gap-4 rounded-2xl border bg-card p-4 shadow-xs transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <div className="min-w-0">
