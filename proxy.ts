@@ -11,8 +11,8 @@ function buildCsp(nonce: string): string {
   return [
     "default-src 'self'",
     "img-src 'self' data: blob: https://pub-20ea17ad5d694dbc94202efa1ea340ff.r2.dev https://api.mapbox.com https://events.mapbox.com https://upload.wikimedia.org https://lh3.googleusercontent.com",
-    "connect-src 'self' https://api.mapbox.com https://events.mapbox.com https://pub-20ea17ad5d694dbc94202efa1ea340ff.r2.dev https://*.r2.cloudflarestorage.com",
-    "font-src 'self' data: https://fonts.gstatic.com",
+    "connect-src 'self' https://api.mapbox.com https://events.mapbox.com https://pub-20ea17ad5d694dbc94202efa1ea340ff.r2.dev https://*.r2.cloudflarestorage.com ws: wss:",
+    "font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com",
     // Tailwind/Next injetam <style> inline — manter unsafe-inline só para style
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     scriptSrc,
