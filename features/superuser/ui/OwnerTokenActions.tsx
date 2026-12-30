@@ -58,40 +58,44 @@ export function CreateOwnerTokenButton() {
 
   return (
     <div className="flex flex-col gap-3">
-      <Button
-        type="button"
-        onClick={() => void handleCreate()}
-        disabled={loading}
-        aria-busy={loading}
-        className="min-h-11 w-full gap-2 rounded-full px-5 font-semibold active:scale-[0.98] sm:w-auto"
-      >
-        {loading ? (
-          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
-        ) : (
-          <Ticket className="size-4" aria-hidden="true" />
+      <div className="flex flex-col gap-2">
+        <Button
+          type="button"
+          onClick={() => void handleCreate()}
+          disabled={loading || newToken !== null}
+          aria-busy={loading}
+          className="min-h-11 w-full gap-2 rounded-full px-5 font-semibold active:scale-[0.98] sm:w-auto"
+        >
+          {loading ? (
+            <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+          ) : (
+            <Ticket className="size-4" aria-hidden="true" />
+          )}
+          {loading ? t.superuser.tokenCreating : t.superuser.tokenCreate}
+        </Button>
+        {newToken !== null && (
+          <p className="text-[0.75rem] text-muted-foreground">
+            {t.superuser.ownerTokens.tokenNeverShownAgain}
+          </p>
         )}
-        {loading ? t.superuser.tokenCreating : t.superuser.tokenCreate}
-      </Button>
+      </div>
 
       {newToken ? (
-        <output className="block rounded-2xl border border-brand/40 bg-brand/5 p-4 sm:max-w-xl">
+        <section className="mt-4 rounded-2xl border border-brand/40 bg-brand/5 p-4 sm:p-6">
           <p className="text-sm font-medium text-foreground">
             {t.superuser.ownerTokens.newTokenExpires}
           </p>
-          <div className="mt-2 flex items-center gap-2">
+          <div className="mt-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
             <code className="min-w-0 flex-1 rounded-xl border border-brand/30 bg-background px-3 py-2.5 text-center font-mono text-lg font-semibold tracking-[0.22em] text-foreground sm:text-left">
               {newToken}
             </code>
-            <p className="text-[0.75rem] leading-none text-muted-foreground shrink-0 whitespace-nowrap">
-              {t.superuser.ownerTokens.tokenNeverShownAgain}
-            </p>
             <Button
               type="button"
               variant="outline"
               size="icon"
               onClick={() => void copyNewToken()}
               aria-label={t.superuser.ownerTokens.copyToken}
-              className="size-11 shrink-0 rounded-full bg-background"
+              className="size-11 shrink-0 rounded-full bg-background sm:size-10"
             >
               {copied ? (
                 <Check className="size-4" aria-hidden="true" />
@@ -100,7 +104,7 @@ export function CreateOwnerTokenButton() {
               )}
             </Button>
           </div>
-        </output>
+        </section>
       ) : null}
     </div>
   );
