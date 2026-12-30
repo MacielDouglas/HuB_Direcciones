@@ -15,6 +15,7 @@ import {
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { Languages, Moon, Settings, Shield, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
 interface HeaderProps {
   session: {
@@ -41,7 +42,9 @@ export default function Header({
   const router = useRouter();
   const { vibrate } = useHaptic();
 
-  const showControls = Boolean(organization?.slug) || isSuperUser || hasPerson;
+  // showControls: só se tem organização ativa OU é superuser
+  // hasPerson removido - se não tem org ativa, não mostra controles
+  const showControls = Boolean(organization?.slug) || isSuperUser;
   const homeHref = isSuperUser
     ? "/super/admin"
     : organization?.slug
@@ -60,24 +63,20 @@ export default function Header({
           type="button"
           onClick={() => vibrate("light")}
           aria-label={t.header.profile}
-          className="h-11 w-11 rounded-xl text-foreground hover:bg-accent active:scale-95 transition-colors"
+          className="h-11 w-11 rounded-full text-foreground hover:bg-accent active:scale-95 transition-colors"
         >
-          <span className="h-11 w-11 rounded-xl overflow-hidden">
-            {session.user.image ? (
-              <img
-                src={session.user.image}
-                alt=""
-                className="h-full w-full object-cover"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                }}
-              />
-            ) : (
-              <div className="h-full w-full flex items-center justify-center bg-muted text-muted-foreground font-medium">
-                {userInitial}
-              </div>
-            )}
-          </span>
+          <Avatar className="h-11 w-11 rounded-full">
+            <AvatarImage
+              src={session.user.image ?? ""}
+              alt=""
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+            />
+            <AvatarFallback className="bg-muted text-muted-foreground font-medium">
+              {userInitial}
+            </AvatarFallback>
+          </Avatar>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="min-w-[18rem]">
@@ -101,16 +100,6 @@ export default function Header({
           {t.header.settings}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem className="flex items-center gap-2 px-2 py-1.5 text-sm">
-          <Languages className="h-4 w-4" aria-hidden="true" />
-          {t.header.language}
-          <LanguageSelector compact />
-        </DropdownMenuItem>
-        <DropdownMenuItem className="flex items-center gap-2 px-2 py-1.5 text-sm">
-          <Moon className="h-4 w-4" aria-hidden="true" />
-          {t.header.theme}
-          <DarkModeButton className="ml-auto" />
-        </DropdownMenuItem>
         {(role === "owner" || isSuperUser) && (
           <>
             <DropdownMenuSeparator />
@@ -135,7 +124,7 @@ export default function Header({
     </DropdownMenu>
   );
 
-  // Header principal - MINIMALISTA, avatar à ESQUERDA
+  // Header principal - MINIMALISTA, avatar à DIREITA (circular)
   return (
     <header
       className="sticky top-0 z-30 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
@@ -146,11 +135,8 @@ export default function Header({
       }}
     >
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 md:h-16 md:px-6">
-        {/* Lado ESQUERDO: Avatar + Logo */}
+        {/* Lado ESQUERDO: Logo */}
         <div className="flex min-w-0 items-center gap-3">
-          {/* Avatar com Dropdown Menu */}
-          {showControls && <>{profileMenu}</>}
-
           {/* Logo / Home link */}
           {showControls ? (
             <a
@@ -165,13 +151,22 @@ export default function Header({
           )}
         </div>
 
-        {/* Lado DIREITO: Ações desktop (theme, language, logout) */}
-        <div className="flex items-center gap-1.5">
-          <div className="hidden md:flex items-center gap-1">
-            <DarkModeButton className="h-10 w-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:focus-visible:outline-brand" />
-            <LanguageSelector compact />
+        {/* Centro: Ações desktop (theme, language) */}
+        <div className="hidden md:flex items-center gap-1">
+          <DarkModeButton className="h-10 w-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:focus-visible:outline-brand" />
+          <LanguageSelector compact />
+        </div>
+
+        {/* Lado DIREITO: 
+           - Mobile: apenas Avatar (dropdown já tem logout)
+           - Desktop: Avatar + LogoutButton visível */}
+        <div className="flex items-center gap-2">
+          {/* Desktop: LogoutButton visível para acesso rápido */}
+          <div className="hidden md:flex">
             {showControls && <LogoutButton className="h-10 min-w-[90px] rounded-xl px-3" />}
           </div>
+          {/* Mobile + Desktop: Avatar sempre visível */}
+          {showControls && <>{profileMenu}</>}
         </div>
       </div>
     </header>
