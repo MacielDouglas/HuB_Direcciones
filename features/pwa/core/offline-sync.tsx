@@ -14,6 +14,7 @@ import { useNetworkStatus } from "./network-status";
 import {
   alignOfflineScope,
   readCardsSnapshot,
+  readMeetingsSnapshot,
   saveOfflineSnapshot,
 } from "./offline-store";
 
@@ -60,10 +61,13 @@ export function OfflineSyncProvider({ organizationId, personId, children }: Prop
       await alignOfflineScope(organizationId, personId);
       if (cancelled) return;
 
-      const cards = await readCardsSnapshot(organizationId, personId);
+      const [cards, meetings] = await Promise.all([
+        readCardsSnapshot(organizationId, personId),
+        readMeetingsSnapshot(organizationId),
+      ]);
       if (cancelled) return;
 
-      const dates = [cards?.updatedAt].filter((value): value is string =>
+      const dates = [cards?.updatedAt, meetings?.updatedAt].filter((value): value is string =>
         Boolean(value),
       );
       dates.sort();

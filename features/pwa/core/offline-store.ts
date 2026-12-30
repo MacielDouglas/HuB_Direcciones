@@ -1,5 +1,6 @@
 import type {
   OfflineCardsSnapshot,
+  OfflineMeetingsSnapshot,
   OfflineSnapshot,
 } from "../types/offline.types";
 
@@ -21,6 +22,10 @@ const USER_CACHE_PREFIXES = [
 
 function cardsKey(organizationId: string, personId: string) {
   return `cards:${organizationId}:${personId}`;
+}
+
+function meetingsKey(organizationId: string) {
+  return `meetings:${organizationId}`;
 }
 
 function openDb(): Promise<IDBDatabase | null> {
@@ -83,6 +88,9 @@ export async function saveOfflineSnapshot(snapshot: OfflineSnapshot): Promise<vo
   if (snapshot.cards) {
     await writeRecord(cardsKey(snapshot.organizationId, snapshot.personId), snapshot.cards);
   }
+  if (snapshot.meetings) {
+    await writeRecord(meetingsKey(snapshot.organizationId), snapshot.meetings);
+  }
 }
 
 export async function readCardsSnapshot(
@@ -90,6 +98,12 @@ export async function readCardsSnapshot(
   personId: string,
 ): Promise<OfflineCardsSnapshot | null> {
   return readRecord<OfflineCardsSnapshot>(cardsKey(organizationId, personId));
+}
+
+export async function readMeetingsSnapshot(
+  organizationId: string,
+): Promise<OfflineMeetingsSnapshot | null> {
+  return readRecord<OfflineMeetingsSnapshot>(meetingsKey(organizationId));
 }
 
 export async function clearOfflineData(): Promise<void> {

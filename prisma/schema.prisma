@@ -31,6 +31,8 @@ model User {
   banExpires  DateTime?
   theme       String?
   language    String    @default("pt")
+  direction   String?
+  meeting     String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -311,6 +313,9 @@ model Organization {
 
   inviteTokens InviteToken[]
 
+  meetingConnection  MeetingConnection?
+  meetingWeekPrograms MeetingWeekProgram[]
+
   @@map("organization")
 }
 
@@ -454,4 +459,39 @@ model InviteToken {
 enum TokenType {
   OWNER_ONBOARDING
   INVITE
+}
+
+//////////////////////////////////////////////////////
+// MEETING (programação semanal via enlace público)
+//////////////////////////////////////////////////////
+
+// Conexão com o app Meeting: uma por organização. O token fica legível
+// porque ele é a chave AES que decifra o programa (só o servidor o usa).
+model MeetingConnection {
+  id             String   @id @default(uuid())
+  organizationId String   @unique
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  baseUrl        String
+  token          String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("meeting_connection")
+}
+
+// Foto das semanas decifradas: espelho exato do último envio do Meeting
+// (anterior + atual + futuras); busca só quando a semana atual não tem
+// programação salva, ou por ação explícita do owner.
+model MeetingWeekProgram {
+  id               String   @id @default(uuid())
+  organizationId   String
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  weekStart        String
+  weekEnd          String
+  congregationName String   @default("")
+  payload          Json
+  fetchedAt        DateTime @default(now())
+
+  @@unique([organizationId, weekStart])
+  @@map("meeting_week_program")
 }

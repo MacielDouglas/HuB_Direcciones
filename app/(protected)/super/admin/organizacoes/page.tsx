@@ -16,6 +16,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.superuser.orgsPageTitle };
 }
 
+function normalize(value: string): string {
+  return value
+    .normalize("NFD")
+    .replace(/[\p{M}]/gu, "")
+    .toLowerCase()
+    .trim();
+}
+
 interface Props {
   searchParams: Promise<{ q?: string | string[]; cursor?: string | string[] }>;
 }

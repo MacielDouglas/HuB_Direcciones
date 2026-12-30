@@ -1,4 +1,5 @@
 import type { AddressWithUsers } from "@/features/addresses/types/address.types";
+import type { StoredWeekProgram } from "@/features/meetings/application/meeting.service";
 import type { AddressInviteDto } from "@/server/address/address.action";
 
 export type OfflineCardAddress = {
@@ -35,9 +36,17 @@ export type OfflineCardsSnapshot = {
   addresses: Record<string, OfflineAddressDetail>;
 };
 
+export type OfflineMeetingsSnapshot = {
+  kind: "meetings";
+  organizationId: string;
+  updatedAt: string;
+  week: StoredWeekProgram;
+};
+
 export type OfflineSnapshot = {
   organizationId: string;
   personId: string;
   syncedAt: string;
   cards: OfflineCardsSnapshot | null;
+  meetings: OfflineMeetingsSnapshot | null;
 };
