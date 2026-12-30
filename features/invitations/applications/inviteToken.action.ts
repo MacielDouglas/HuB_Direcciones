@@ -15,6 +15,7 @@ import { checkRateLimit } from "@/lib/rate-limit";
 import { generateUniqueAccessToken } from "@/server/access-token";
 import { getCurrentUser, requireOrgAdminOrOwner, requireSuperUser } from "@/server/users";
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { z } from "zod";
 
 const organizationIdSchema = z.string().min(1);
@@ -208,6 +209,17 @@ export async function redeemWelcomeTokenAction(data: {
       { token: normalizedToken, name },
       { userId: currentUser.user.id },
     );
+
+    // Cookie temporário para permitir navegação imediata após criar org
+    // Evita loop de redirecionamento por timing de propagação do organizationId
+    const cookieStore = await cookies();
+    cookieStore.set("just_created_org", org.slug, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "lax",
+      maxAge: 10, // 10 segundos
+      path: "/",
+    });
 
     return { kind: "owner", org };
   }

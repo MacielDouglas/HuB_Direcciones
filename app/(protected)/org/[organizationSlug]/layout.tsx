@@ -3,6 +3,7 @@ import { TenantProvider } from "@/providers/TenantProvider";
 import { getOrganizationBySlug } from "@/server/organization/organization.queries";
 import { getCurrentUser } from "@/server/users";
 import { notFound, redirect } from "next/navigation";
+import { cookies } from "next/headers";
 
 type Props = {
   children: React.ReactNode;
@@ -21,8 +22,20 @@ export default async function TenantLayout({ children, params }: Props) {
 
   const isSuperUser = data.isSuperUser;
 
+  // Permite acesso imediato se acabou de criar a organização (cookie temporário)
+  const cookieStore = await cookies();
+  const justCreatedOrg = cookieStore.get("just_created_org")?.value;
+  const cookieMatches = justCreatedOrg === organizationSlug;
+
   if (!isSuperUser) {
-    if (!data.person?.organizationId) redirect("/welcome");
+    if (!data.person?.organizationId) {
+      if (cookieMatches) {
+        // Remove o cookie para não permitir acesso futuro sem organizationId
+        cookieStore.delete("just_created_org");
+      } else {
+        redirect("/welcome");
+      }
+    }
 
     if (data.person.organizationId !== organization.id) {
       notFound();

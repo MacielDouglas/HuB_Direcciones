@@ -104,7 +104,6 @@ export function WelcomeScreen({ userEmail }: WelcomeScreenProps) {
   const goToOrg = () => {
     if (!successOrg) return;
     router.push(`/org/${successOrg.slug}/home`);
-    router.refresh();
   };
 
   const sessionFooter = (
