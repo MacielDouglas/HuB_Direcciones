@@ -87,6 +87,13 @@ const ptBR: I18nDictionary = {
     navigation: "Navegação",
     mainMenu: "Menu principal",
     goToHome: "Ir para o início",
+    profile: "Perfil",
+    settings: "Configurações",
+    language: "Idioma",
+    theme: "Tema",
+    admin: "Administração",
+    superAdmin: "Super Admin",
+    home: "Início",
   },
   pwa: {
     installTitle: "Instale o Direcciones no seu celular",

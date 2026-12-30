@@ -87,6 +87,13 @@ const es: I18nDictionary = {
     navigation: "Navegación",
     mainMenu: "Menú principal",
     goToHome: "Ir al inicio",
+    profile: "Perfil",
+    settings: "Configuración",
+    language: "Idioma",
+    theme: "Tema",
+    admin: "Administración",
+    superAdmin: "Super Admin",
+    home: "Inicio",
   },
   pwa: {
     installTitle: "Instala Direcciones en tu celular",

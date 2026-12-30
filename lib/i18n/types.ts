@@ -89,6 +89,13 @@ export type I18nDictionary = {
     navigation: string;
     mainMenu: string;
     goToHome: string;
+    profile: string;
+    settings: string;
+    language: string;
+    theme: string;
+    admin: string;
+    superAdmin: string;
+    home: string;
   };
   pwa: {
     installTitle: string;

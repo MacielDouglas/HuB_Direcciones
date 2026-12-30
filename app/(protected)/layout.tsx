@@ -39,7 +39,7 @@ export default async function ProtectedLayout({
   const content = (
     <div className="flex min-h-svh flex-col bg-background text-foreground">
       <Header
-        session={data.session.session}
+        session={data.session}
         role={data.memberRole?.role ?? null}
         organization={data.activeOrganization}
         isSuperUser={data.isSuperUser}
