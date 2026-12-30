@@ -181,8 +181,7 @@ export default async function SuperAdminUsersPage({ searchParams }: Props) {
         </div>
         {filter === "all" && query.length === 0 && (
           <p className="text-[0.75rem] text-muted-foreground">
-            {t.superuser.usersFiltersMore}
-            {" "}
+            {t.superuser.usersFiltersMore}{" "}
             <Link
               href={filterHref("owners")}
               className="font-medium text-foreground underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
@@ -239,7 +238,11 @@ export default async function SuperAdminUsersPage({ searchParams }: Props) {
                         aria-hidden="true"
                         className="grid size-11 shrink-0 place-items-center rounded-full bg-surface-subtle-light text-sm font-semibold text-foreground uppercase dark:bg-surface-subtle-dark"
                       >
-                        {(user.name?.trim().charAt(0) || user.email?.charAt(0) || "U").toUpperCase()}
+                        {(
+                          user.name?.trim().charAt(0) ||
+                          user.email?.charAt(0) ||
+                          "U"
+                        ).toUpperCase()}
                       </span>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -253,7 +256,9 @@ export default async function SuperAdminUsersPage({ searchParams }: Props) {
                             </span>
                           ) : null}
                         </div>
-                        <p className="mt-0.5 truncate text-xs text-muted-foreground">{user.email}</p>
+                        <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                          {user.email}
+                        </p>
 
                         <div className="mt-2 flex flex-wrap items-center gap-2">
                           {user.organization ? (
@@ -275,7 +280,9 @@ export default async function SuperAdminUsersPage({ searchParams }: Props) {
                             <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-border px-2.5 py-1 text-xs font-medium text-muted-foreground">
                               <UserRoundX className="size-3.5" aria-hidden="true" />
                               {t.superuser.userPendingOrgBadge}
-                              <span className="ml-0.5 text-[0.75rem]">{t.superuser.userPendingOrgHint}</span>
+                              <span className="ml-0.5 text-[0.75rem]">
+                                {t.superuser.userPendingOrgHint}
+                              </span>
                             </span>
                           ) : null}
                         </div>

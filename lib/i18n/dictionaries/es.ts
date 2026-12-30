@@ -1219,7 +1219,8 @@ const es: I18nDictionary = {
     userPendingOrgHint: "Esta persona aún no está vinculada a ninguna organización.",
     userSendTitle: "Enviar a organización",
     usersFiltersMore: "Ver también:",
-    promoteOwnerConfirm: "Convertir a {name} en propietario de esta organización. Tendrá control total sobre la organización.",
+    promoteOwnerConfirm:
+      "Convertir a {name} en propietario de esta organización. Tendrá control total sobre la organización.",
     resourcePeople: "Personas",
     resourceAddresses: "Direcciones",
     resourceCards: "Tarjetas",

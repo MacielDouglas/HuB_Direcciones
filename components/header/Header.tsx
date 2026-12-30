@@ -36,7 +36,6 @@ export default function Header({ session, role, organization, isSuperUser = fals
   const { vibrate } = useHaptic();
 
   // showControls: só se tem organização ativa OU é superuser
-  // hasPerson removido - se não tem org ativa, não mostra controles
   const showControls = Boolean(organization?.slug) || isSuperUser;
   const homeHref = isSuperUser
     ? "/super/admin"
@@ -124,7 +123,7 @@ export default function Header({ session, role, organization, isSuperUser = fals
     </DropdownMenu>
   );
 
-  // Header principal - MINIMALISTA, avatar à DIREITA (circular)
+  // Header principal - MINIMALISTA, apenas Logo à esquerda e Avatar à direita
   return (
     <header
       className="sticky top-0 z-30 w-full border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60"
@@ -151,23 +150,8 @@ export default function Header({ session, role, organization, isSuperUser = fals
           )}
         </div>
 
-        {/* Centro: Ações desktop (theme, language) */}
-        <div className="hidden md:flex items-center gap-1">
-          <DarkModeButton className="h-10 w-10 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:focus-visible:outline-brand" />
-          <LanguageSelector compact />
-        </div>
-
-        {/* Lado DIREITO: 
-           - Mobile: apenas Avatar (dropdown já tem logout)
-           - Desktop: Avatar + LogoutButton visível */}
-        <div className="flex items-center gap-2">
-          {/* Desktop: LogoutButton visível para acesso rápido */}
-          <div className="hidden md:flex">
-            {showControls && <LogoutButton className="h-10 min-w-[90px] rounded-xl px-3" />}
-          </div>
-          {/* Mobile + Desktop: Avatar sempre visível */}
-          {showControls && <>{profileMenu}</>}
-        </div>
+        {/* Lado DIREITO: Apenas Avatar circular (dropdown tem tudo: tema, idioma, logout, admin) */}
+        <div className="flex items-center gap-2">{showControls && <>{profileMenu}</>}</div>
       </div>
     </header>
   );

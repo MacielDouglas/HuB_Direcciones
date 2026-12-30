@@ -288,10 +288,7 @@ export async function getSuperAdminOrganizationAction(
     const decoded = Buffer.from(memberCursor, "base64url").toString("utf-8");
     const [name, id] = decoded.split("|");
     memberCursorFilter = {
-      OR: [
-        { name: { gt: name } },
-        { name, id: { gt: id } },
-      ],
+      OR: [{ name: { gt: name } }, { name, id: { gt: id } }],
     };
   }
 
@@ -784,10 +781,12 @@ export async function superuserSendUserToOrganizationAction(
 }
 
 // ── Organizações mínimas (só id + nome para selects) ───────────
-export async function getMinimalOrganizationsAction(): Promise<{
-  id: string;
-  name: string;
-}[]> {
+export async function getMinimalOrganizationsAction(): Promise<
+  {
+    id: string;
+    name: string;
+  }[]
+> {
   await requireSuperUser();
   return prisma.organization.findMany({
     select: { id: true, name: true },

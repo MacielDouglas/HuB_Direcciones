@@ -177,7 +177,10 @@ export default async function SuperAdminOrganizationsPage({ searchParams }: Prop
                           ? t.superuser.noOwners
                           : org.ownerCount === 1
                             ? t.superuser.ownersCountOne.replace("{count}", "1")
-                            : t.superuser.ownersCountMany.replace("{count}", String(org.ownerCount))}
+                            : t.superuser.ownersCountMany.replace(
+                                "{count}",
+                                String(org.ownerCount),
+                              )}
                       </span>
                       <span>{new Date(org.createdAt).toLocaleDateString(dateLocale)}</span>
                     </div>
