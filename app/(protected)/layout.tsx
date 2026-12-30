@@ -43,7 +43,6 @@ export default async function ProtectedLayout({
         role={data.memberRole?.role ?? null}
         organization={data.activeOrganization}
         isSuperUser={data.isSuperUser}
-        hasPerson={Boolean(data.person)}
       />
       {/* Scroll nativo do documento: o header sticky acompanha a rolagem e
           mouse, trackpad, barra de rolagem e teclado (PgUp/PgDn/Home/End)

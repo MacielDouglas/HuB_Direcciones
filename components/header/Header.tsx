@@ -5,6 +5,7 @@ import { LanguageSelector } from "@/components/LanguageSelector";
 import LogoutButton from "@/components/LogoutButton";
 import DarkModeButton from "@/components/ui/DarkModeButton";
 import { Logo } from "@/components/ui/Logo";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,7 +16,6 @@ import {
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { Languages, Moon, Settings, Shield, UserRound } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
 interface HeaderProps {
   session: {
@@ -28,16 +28,9 @@ interface HeaderProps {
   role?: string | null;
   organization: { slug: string; name: string } | null;
   isSuperUser?: boolean;
-  hasPerson?: boolean;
 }
 
-export default function Header({
-  session,
-  role,
-  organization,
-  isSuperUser = false,
-  hasPerson = false,
-}: HeaderProps) {
+export default function Header({ session, role, organization, isSuperUser = false }: HeaderProps) {
   const { t } = useI18n();
   const router = useRouter();
   const { vibrate } = useHaptic();
@@ -92,14 +85,21 @@ export default function Header({
           <UserRound className="h-4 w-4" aria-hidden="true" />
           {t.header.profile}
         </DropdownMenuItem>
-        <DropdownMenuItem
-          onClick={() => {}}
-          className="flex items-center gap-2 px-2 py-1.5 text-sm"
-        >
+        <DropdownMenuItem disabled className="flex items-center gap-2 px-2 py-1.5 text-sm">
           <Settings className="h-4 w-4" aria-hidden="true" />
           {t.header.settings}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
+        <DropdownMenuItem className="flex items-center gap-2 px-2 py-1.5 text-sm">
+          <Languages className="h-4 w-4" aria-hidden="true" />
+          {t.header.language}
+          <LanguageSelector compact />
+        </DropdownMenuItem>
+        <DropdownMenuItem className="flex items-center gap-2 px-2 py-1.5 text-sm">
+          <Moon className="h-4 w-4" aria-hidden="true" />
+          {t.header.theme}
+          <DarkModeButton className="ml-auto" />
+        </DropdownMenuItem>
         {(role === "owner" || isSuperUser) && (
           <>
             <DropdownMenuSeparator />
