@@ -29,8 +29,8 @@ export default function MenuItem({ item, orgSlug, homeHref, onSelect }: Props) {
       cleanPath === "/" ||
       (Boolean(orgSlug) && (cleanPath === orgBase || cleanPath === `${orgBase}/home`))
     : cleanPath === href || cleanPath.startsWith(`${href}/`);
-  // Reuniões acende no azul do módulo (igual à tab bar); o resto no laranja.
-  const meeting = item.accent === "meeting";
+  // Removido: reuniões foi removido, apenas "brand" permanece
+  // const meeting = item.accent === "meeting";
 
   return (
     <NavLink
@@ -41,9 +41,7 @@ export default function MenuItem({ item, orgSlug, homeHref, onSelect }: Props) {
         "flex min-h-12 items-center gap-3 rounded-2xl px-3 py-2",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
         active
-          ? meeting
-            ? "bg-meeting/10 font-semibold"
-            : "bg-brand/10 font-semibold"
+          ? "bg-brand/10 font-semibold"
           : "hover:bg-accent",
       )}
     >
@@ -52,9 +50,7 @@ export default function MenuItem({ item, orgSlug, homeHref, onSelect }: Props) {
         className={cn(
           "grid size-10 shrink-0 place-items-center rounded-xl transition-colors",
           active
-            ? meeting
-              ? "bg-meeting text-white"
-              : "bg-brand text-brand-foreground"
+            ? "bg-brand text-brand-foreground"
             : "bg-muted text-muted-foreground",
         )}
       >

@@ -569,8 +569,6 @@ export async function superuserDeleteOrganizationAction(input: { organizationId:
     await tx.agendaEvent.deleteMany({ where: { organizationId: org.id } });
     await tx.agendaFieldOption.deleteMany({ where: { organizationId: org.id } });
     await tx.inviteToken.deleteMany({ where: { organizationId: org.id } });
-    await tx.meetingConnection.deleteMany({ where: { organizationId: org.id } });
-    await tx.meetingWeekProgram.deleteMany({ where: { organizationId: org.id } });
     await tx.person.updateMany({
       where: { organizationId: org.id },
       data: { organizationId: null, role: null, lastActiveAt: new Date() },

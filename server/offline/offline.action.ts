@@ -4,10 +4,8 @@ import {
   listMyCards,
   listMyCardsOfflineAddresses,
 } from "@/features/cards/application/card.service";
-import { getCurrentWeekProgram } from "@/features/meetings/application/meeting.service";
 import type {
   OfflineAddressDetail,
-  OfflineMeetingsSnapshot,
   OfflineSnapshot,
 } from "@/features/pwa/types/offline.types";
 import { requireOrgMember } from "@/server/users";
@@ -55,22 +53,6 @@ export async function getOfflineSnapshotAction(input: {
     };
   }
 
-  let meetings: OfflineMeetingsSnapshot | null = null;
-
-  try {
-    const state = await getCurrentWeekProgram(organizationId);
-    if (state.connected && "week" in state) {
-      meetings = {
-        kind: "meetings",
-        organizationId,
-        updatedAt: new Date().toISOString(),
-        week: state.week,
-      };
-    }
-  } catch {
-    meetings = null;
-  }
-
   const syncedAt = new Date().toISOString();
 
   return {
@@ -85,6 +67,5 @@ export async function getOfflineSnapshotAction(input: {
       cards,
       addresses,
     },
-    meetings,
   };
 }

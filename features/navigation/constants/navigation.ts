@@ -22,7 +22,7 @@ export type NavigationItem = {
   icon: ElementType;
   roles?: Role[];
   /** Cor de destaque quando ativo: reuniões usa o azul do módulo. */
-  accent?: "brand" | "meeting";
+  accent?: "brand";
   children?: NavigationItem[];
 };
 
@@ -85,14 +85,6 @@ export const navigationMenu: NavigationItem[] = [
     label: "agendaLabel",
     href: "/agenda",
     icon: CalendarDays,
-  },
-  {
-    id: "reunioes",
-    name: "Reuniões",
-    label: "meetingsLabel",
-    href: "/reunioes",
-    icon: UserRoundGroup,
-    accent: "meeting",
   },
   {
     id: "admin",
