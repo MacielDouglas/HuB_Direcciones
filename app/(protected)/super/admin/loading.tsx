@@ -1,14 +1,16 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+  SuperAdminCardSkeleton,
+  SuperAdminLoadingContainer,
+  SuperAdminMobileNavSkeleton,
+} from "@/features/superuser/ui/SuperAdminLoadingSkeleton";
 import { getServerDictionary } from "@/lib/i18n/server";
 
 export default async function SuperAdminLoading() {
   const t = await getServerDictionary();
+
   return (
-    <div
-      aria-label={t.common.loadingLabels.superAdmin}
-      aria-busy="true"
-      className="mx-auto w-full max-w-5xl px-4 pb-[max(4rem,env(safe-area-inset-bottom,0px))] pt-5 md:px-8 md:pt-8"
-    >
+    <SuperAdminLoadingContainer label={t.common.loadingLabels.superAdmin}>
       <section className="relative overflow-hidden rounded-xl bg-surface-dark text-white">
         <Skeleton className="absolute inset-0 size-full bg-brand/10" />
         <div className="relative z-10 flex flex-col gap-7 p-6 sm:p-8 md:p-10">
@@ -19,44 +21,93 @@ export default async function SuperAdminLoading() {
             <Skeleton className="mt-5 h-4 w-1/3 rounded-md bg-white/10" />
           </div>
 
-          {/* Estatísticas */}
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-4">
-            <div className="bg-surface-dark px-4 py-3.5">
-              <Skeleton className="h-5 w-1/3 rounded-md bg-white/10" />
-              <Skeleton className="mt-1.5 h-6 w-24 rounded-md bg-white/10 sm:h-8 sm:w-32" />
-            </div>
-            <div className="bg-surface-dark px-4 py-3.5">
-              <Skeleton className="h-5 w-1/3 rounded-md bg-white/10" />
-              <Skeleton className="mt-1.5 h-6 w-24 rounded-md bg-white/10 sm:h-8 sm:w-32" />
-            </div>
-            <div className="bg-surface-dark px-4 py-3.5">
-              <Skeleton className="h-5 w-1/3 rounded-md bg-white/10" />
-              <Skeleton className="mt-1.5 h-6 w-24 rounded-md bg-white/10 sm:h-8 sm:w-32" />
-            </div>
-            <div className="bg-surface-dark px-4 py-3.5">
-              <Skeleton className="h-5 w-1/3 rounded-md bg-white/10" />
-              <Skeleton className="mt-1.5 h-6 w-24 rounded-md bg-white/10 sm:h-8 sm:w-32" />
-            </div>
-          </dl>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[0, 1].map((item) => (
+              <div
+                key={item}
+                className="flex items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.06] px-5 py-4"
+              >
+                <div className="min-w-0 flex-1">
+                  <Skeleton className="h-4 w-32 rounded-md bg-white/15" />
+                  <Skeleton className="mt-2 h-9 w-20 rounded-md bg-white/20" />
+                </div>
+                <Skeleton className="size-10 shrink-0 rounded-full bg-white/10" />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Seções de organizações, usuários e tokens */}
-      <div className="mt-8 space-y-8">
-        <Skeleton className="h-5 w-1/3 rounded-md bg-muted" />
-        <Skeleton className="mt-4 h-[200px] w-full rounded-xl border border-border bg-card" />
-        <Skeleton className="mt-8 h-[300px] w-full rounded-xl border border-border bg-card" />
-        <Skeleton className="mt-8 h-[200px] w-full rounded-xl border border-border bg-card" />
+      <div className="mt-4">
+        <SuperAdminMobileNavSkeleton />
       </div>
 
-      {/* Sessão */}
-      <section className="mt-10 flex flex-col gap-4 rounded-xl border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-        <div>
-          <Skeleton className="h-5 w-48 rounded-md bg-muted" />
-          <Skeleton className="mt-1 h-4 w-64 rounded-md bg-muted/50" />
-        </div>
-        <Skeleton className="h-11 w-[12rem] rounded-full bg-destructive/20" />
-      </section>
-    </div>
+      <div className="mt-5 grid gap-5 lg:grid-cols-3">
+        <SuperAdminCardSkeleton className="lg:col-span-2">
+          <div className="flex items-baseline justify-between gap-4">
+            <div className="min-w-0 flex-1">
+              <Skeleton className="h-5 w-48 rounded-md" />
+              <Skeleton className="mt-2 h-4 w-64 max-w-full rounded-md" />
+            </div>
+            <Skeleton className="h-4 w-10 rounded-md" />
+          </div>
+          <div className="mt-6 flex h-44 items-end gap-3 sm:gap-4">
+            {[40, 65, 50, 80, 60, 100].map((height) => (
+              <Skeleton
+                key={height}
+                className="flex-1 rounded-t-lg"
+                style={{ height: `${height}%` }}
+              />
+            ))}
+          </div>
+        </SuperAdminCardSkeleton>
+
+        <SuperAdminCardSkeleton>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <Skeleton className="h-5 w-40 rounded-md" />
+              <Skeleton className="mt-2 h-4 w-full rounded-md" />
+            </div>
+            <Skeleton className="h-6 w-10 shrink-0 rounded-full" />
+          </div>
+          <div className="mt-4 flex flex-col gap-3">
+            {[0, 1, 2].map((item) => (
+              <div key={item} className="flex items-center gap-3">
+                <Skeleton className="size-9 shrink-0 rounded-full" />
+                <div className="min-w-0 flex-1">
+                  <Skeleton className="h-4 w-2/3 rounded-md" />
+                  <Skeleton className="mt-1.5 h-3 w-1/2 rounded-md" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </SuperAdminCardSkeleton>
+      </div>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        {[0, 1].map((item) => (
+          <SuperAdminCardSkeleton key={item} className="p-5 sm:p-6">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <Skeleton className="h-5 w-44 rounded-md" />
+                <Skeleton className="mt-2 h-4 w-full rounded-md" />
+              </div>
+              <Skeleton className="h-5 w-20 shrink-0 rounded-md" />
+            </div>
+            <div className="mt-4 flex flex-col gap-3">
+              {[0, 1, 2].map((row) => (
+                <div key={row} className="flex items-center justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <Skeleton className="h-4 w-1/2 rounded-md" />
+                    <Skeleton className="mt-1.5 h-3 w-2/3 rounded-md" />
+                  </div>
+                  <Skeleton className="h-6 w-16 shrink-0 rounded-full" />
+                </div>
+              ))}
+            </div>
+          </SuperAdminCardSkeleton>
+        ))}
+      </div>
+    </SuperAdminLoadingContainer>
   );
 }

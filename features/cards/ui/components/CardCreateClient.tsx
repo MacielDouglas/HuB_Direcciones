@@ -3,11 +3,10 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { AddressType } from "@/features/addresses/types/address.types";
-import { LazyMapboxProvider } from "@/features/map/core/LazyMapboxProvider";
-import { SelectableAddressesLayer } from "@/features/map/layers/SelectableAddressesLayer";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Search } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -18,6 +17,17 @@ import type { AvailableAddress } from "../../types/card.types";
 import { sortAddressesByProximity } from "../../utils/sortAddressesByProximity";
 import { AddressFilterBar, type AddressFilters } from "./AddressFilterBar";
 import { AddressSelector } from "./AddressSelector";
+
+const SelectableAddressesMap = dynamic(
+  () =>
+    import("@/features/map/components/SelectableAddressesMap").then(
+      (m) => m.SelectableAddressesMap,
+    ),
+  {
+    ssr: false,
+    loading: () => <div className="h-full w-full animate-pulse bg-muted" aria-hidden="true" />,
+  },
+);
 
 function normalize(s: string): string {
   return s
@@ -125,13 +135,12 @@ export function CardCreateClient({
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col">
       <div className="h-72 w-full sm:h-80">
-        <LazyMapboxProvider className="h-72 w-full shrink-0 sm:h-80">
-          <SelectableAddressesLayer
-            addresses={selectableAddresses}
-            selectedIds={selectedIds}
-            onToggle={toggle}
-          />
-        </LazyMapboxProvider>
+        <SelectableAddressesMap
+          className="h-72 w-full shrink-0 sm:h-80"
+          addresses={selectableAddresses}
+          selectedIds={selectedIds}
+          onToggle={toggle}
+        />
       </div>
 
       <div>

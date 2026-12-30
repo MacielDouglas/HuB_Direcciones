@@ -3,17 +3,28 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { AddressWithUsers } from "@/features/addresses/types/address.types";
-import { CardGroupedMap } from "@/features/map/components/CardGroupedMap";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 import { fetchAddressWithUsers } from "@/server/address/address.action";
 import { CreditCard, Plus, Search, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { getCardColor } from "../../utils/cardColors";
 import { AddressDetailModal } from "./AddressDetailModal";
-import { CardEditModal } from "./CardEditModal";
 import { CardListItem } from "./CardListItem";
+
+const CardGroupedMap = dynamic(
+  () => import("@/features/map/components/CardGroupedMap").then((m) => m.CardGroupedMap),
+  {
+    ssr: false,
+    loading: () => <div className="h-full w-full animate-pulse bg-muted" aria-hidden="true" />,
+  },
+);
+
+const CardEditModal = dynamic(() => import("./CardEditModal").then((m) => m.CardEditModal), {
+  ssr: false,
+});
 
 type CardListClientCard = {
   id: string;

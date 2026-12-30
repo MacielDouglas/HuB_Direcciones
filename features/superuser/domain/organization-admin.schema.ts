@@ -39,8 +39,31 @@ export const sendUserToOrganizationSchema = z.object({
   organizationId: z.string().trim().min(1).max(64),
 });
 
+/** Identificadores persistidos (cuid/uuid) não contêm símbolos nem espaços. */
+export const SUPERUSER_ID_PATTERN = /^[A-Za-z0-9_-]+$/;
+
+const persistedIdSchema = z.string().trim().min(1).max(64).regex(SUPERUSER_ID_PATTERN);
+
+export const organizationDeleteSchema = z.object({
+  organizationId: persistedIdSchema,
+});
+
+export const organizationMemberActionSchema = z.object({
+  organizationId: persistedIdSchema,
+  personId: persistedIdSchema,
+});
+
+export const organizationOwnerRoleSchema = organizationMemberActionSchema.extend({
+  makeOwner: z.boolean(),
+});
+
+export const superuserTokenIdSchema = persistedIdSchema;
+
 export type OrganizationAdminCreateInput = z.infer<typeof organizationAdminCreateSchema>;
 export type OrganizationAdminUpdateInput = z.infer<typeof organizationAdminUpdateSchema>;
+export type OrganizationDeleteInput = z.infer<typeof organizationDeleteSchema>;
+export type OrganizationMemberActionInput = z.infer<typeof organizationMemberActionSchema>;
+export type OrganizationOwnerRoleInput = z.infer<typeof organizationOwnerRoleSchema>;
 
 /**
  * Limpa o que o usuário digita no campo de endereço da organização,

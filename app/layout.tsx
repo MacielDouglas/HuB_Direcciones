@@ -4,7 +4,6 @@ import "@/app/globals.css";
 import { NavigationProvider } from "@/components/NavigationProvider";
 import { SchedulerErrorHandler } from "@/components/SchedulerErrorHandler";
 import { Toaster } from "@/components/ui/sonner";
-import { GlobalMapProvider } from "@/features/map/core/GlobalMapProvider";
 import { NetworkStatusProvider } from "@/features/pwa/core/network-status";
 import { InstallPrompt } from "@/features/pwa/ui/InstallPrompt";
 import { RegisterSW } from "@/features/pwa/ui/RegisterSW";
@@ -128,9 +127,7 @@ export default async function RootLayout({
               <SchedulerErrorHandler />
               <RegisterSW />
               <InstallPrompt />
-              <GlobalMapProvider>
-                <NavigationProvider>{children}</NavigationProvider>
-              </GlobalMapProvider>
+              <NavigationProvider>{children}</NavigationProvider>
             </NetworkStatusProvider>
           </I18nProvider>
         </ThemeProvider>

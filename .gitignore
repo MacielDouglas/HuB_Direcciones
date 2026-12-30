@@ -40,6 +40,9 @@ yarn-error.log*
 # opencode
 .opencode/
 
+# codex config
+.codex/
+
 # opencode skills (cache local de skills instaladas)
 .agents/
 skills-lock.json

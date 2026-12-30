@@ -2,10 +2,14 @@ import { describe, expect, it } from "bun:test";
 import {
   organizationAdminCreateSchema,
   organizationAdminUpdateSchema,
+  organizationDeleteSchema,
+  organizationMemberActionSchema,
+  organizationOwnerRoleSchema,
   organizationSlugSchema,
   sanitizeOrganizationSlugInput,
   sendUserToOrganizationSchema,
   superuserIdSchema,
+  superuserTokenIdSchema,
 } from "../organization-admin.schema";
 
 describe("organizationSlugSchema", () => {
@@ -102,6 +106,65 @@ describe("superuserIdSchema e sendUserToOrganizationSchema", () => {
     expect(
       sendUserToOrganizationSchema.safeParse({ userId: "u1", organizationId: "" }).success,
     ).toBe(false);
+  });
+});
+
+describe("schemas de administração de organização e tokens", () => {
+  it("valida exclusão de organização com id não vazio", () => {
+    expect(organizationDeleteSchema.safeParse({ organizationId: "org_1" }).success).toBe(true);
+    expect(organizationDeleteSchema.safeParse({ organizationId: "" }).success).toBe(false);
+    expect(organizationDeleteSchema.safeParse({ organizationId: "<script>" }).success).toBe(false);
+    expect(organizationDeleteSchema.safeParse({ organizationId: "a".repeat(65) }).success).toBe(
+      false,
+    );
+  });
+
+  it("valida ações de membro e promoção/revogação de owner", () => {
+    expect(
+      organizationMemberActionSchema.safeParse({ organizationId: "org_1", personId: "p_1" })
+        .success,
+    ).toBe(true);
+    expect(
+      organizationMemberActionSchema.safeParse({ organizationId: "org_1", personId: null }).success,
+    ).toBe(false);
+
+    expect(
+      organizationOwnerRoleSchema.safeParse({
+        organizationId: "org_1",
+        personId: "p_1",
+        makeOwner: true,
+      }).success,
+    ).toBe(true);
+    expect(
+      organizationOwnerRoleSchema.safeParse({
+        organizationId: "org_1",
+        personId: "p_1",
+        makeOwner: "true",
+      }).success,
+    ).toBe(false);
+  });
+
+  it("rejeita payloads maliciosos na ação de membro", () => {
+    expect(
+      organizationMemberActionSchema.safeParse({
+        organizationId: "org' OR 1=1--",
+        personId: "p_1",
+      }).success,
+    ).toBe(false);
+    expect(
+      organizationMemberActionSchema.safeParse({
+        organizationId: "org_1",
+        personId: "p_1",
+        extra: "<img onerror=alert(1)>",
+      }).success,
+    ).toBe(true);
+  });
+
+  it("valida id de token", () => {
+    expect(superuserTokenIdSchema.safeParse("token_1").success).toBe(true);
+    expect(superuserTokenIdSchema.safeParse("").success).toBe(false);
+    expect(superuserTokenIdSchema.safeParse(null).success).toBe(false);
+    expect(superuserTokenIdSchema.safeParse("x".repeat(65)).success).toBe(false);
   });
 });
 

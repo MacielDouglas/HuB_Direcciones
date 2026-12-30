@@ -31,10 +31,13 @@ export default async function ProtectedLayout({
     if (redirectTo && redirectTo !== pathname) redirect(redirectTo);
   }
 
-  const isFocusedScreen = pathname === WELCOME_ROUTE || pathname === SUPER_ADMIN_ROUTE;
+  const isFocusedScreen =
+    pathname === WELCOME_ROUTE ||
+    pathname === SUPER_ADMIN_ROUTE ||
+    Boolean(pathname?.startsWith(`${SUPER_ADMIN_ROUTE}/`));
 
   const content = (
-    <div className="flex min-h-svh flex-col overflow-hidden bg-background text-foreground">
+    <div className="flex min-h-svh flex-col bg-background text-foreground">
       <Header
         session={data.session.session}
         role={data.memberRole?.role ?? null}
@@ -42,7 +45,10 @@ export default async function ProtectedLayout({
         isSuperUser={data.isSuperUser}
         hasPerson={Boolean(data.person)}
       />
-      <main id="main-content" className="flex-1 min-h-0 flex flex-col overflow-hidden">
+      {/* Scroll nativo do documento: o header sticky acompanha a rolagem e
+          mouse, trackpad, barra de rolagem e teclado (PgUp/PgDn/Home/End)
+          funcionam sem contêineres aninhados bloqueando o scroll. */}
+      <main id="main-content" className="flex-1">
         {children}
       </main>
       {!isFocusedScreen && <Footer organization={data.activeOrganization} />}

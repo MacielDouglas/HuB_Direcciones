@@ -101,6 +101,7 @@ features/<feature>/
   - INP abaixo de 200 ms.
   - CLS abaixo de 0,1.
 - **Server Components por padrão**. Use `"use client"` apenas nas folhas da árvore que precisam de interatividade.
+- **Mínimo de `"use client"` (regra obrigatória)**: aplique `"use client"` somente em componentes-folha que realmente dependem de estado, efeitos, eventos do navegador ou APIs de cliente (botões interativos, inputs controlados, modais, acordeões, menus, copiar para a área de transferência). Páginas, layouts, listas, cards, tabelas, gráficos, badges e blocos de dados permanecem Server Components. Prefira links, formulários `GET` com `searchParams` e Server Actions para filtros, busca, abas e navegação, evitando estado no cliente. Isole a interatividade em ilhas pequenas e passe apenas dados serializáveis para elas; nunca mova uma árvore inteira para o cliente só para usar um botão.
 - **Lazy loading**: Mapbox, editores, câmera e gráficos carregam sob demanda.
 - **Imagens**: use `next/image` com tamanhos responsivos, formatos modernos (AVIF/WebP) e placeholders. Imagens do R2 devem ter cache agressivo.
 - **Fontes**: subset, `font-display: swap` e self-host.

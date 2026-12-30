@@ -2,7 +2,7 @@
 
 import mapboxgl from "mapbox-gl";
 import { useEffect } from "react";
-import { useMapInstance } from "../core/MapboxProvider";
+import { useMapInstance } from "../core/mapContext";
 
 // Converte metros de precisão em pixels no zoom atual do mapa.
 function accuracyToPx(map: mapboxgl.Map, lng: number, lat: number, meters: number) {

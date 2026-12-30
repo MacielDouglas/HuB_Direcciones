@@ -23,9 +23,5 @@ export default async function SuperAdminPage() {
     );
   }
 
-  return (
-    <div className="w-full">
-      <SuperUserPanel email={data.user.email} />
-    </div>
-  );
+  return <SuperUserPanel email={data.user.email} />;
 }

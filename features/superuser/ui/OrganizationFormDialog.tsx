@@ -26,7 +26,8 @@ import { Loader2, Plus, Save } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useState } from "react";
 import { toast } from "sonner";
-import type { SuperOrg } from "./SuperUserOrganizations";
+
+export type OrganizationFormTarget = { id: string; name: string; slug: string };
 
 export const SHEET_DIALOG_CLASS =
   "fixed inset-x-0 bottom-0 top-auto left-0 z-50 max-h-[90svh] w-full max-w-none translate-x-0 translate-y-0 gap-5 overflow-y-auto rounded-t-3xl rounded-b-none border-x-0 border-b-0 p-5 pb-[max(1.5rem,env(safe-area-inset-bottom,0px))] sm:inset-auto sm:top-1/2 sm:left-1/2 sm:max-h-[85svh] sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-2xl sm:border sm:p-6";
@@ -166,7 +167,7 @@ export function CreateOrganizationDialog({
     <Dialog open={open} onOpenChange={(next) => !loading && onOpenChange(next)}>
       <DialogContent className={SHEET_DIALOG_CLASS} showCloseButton={!loading}>
         <DialogHeader className="gap-1.5 text-left">
-          <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-brand">
+          <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.24em] text-brand">
             {t.superuser.eyebrow}
           </p>
           <DialogTitle className="text-2xl font-semibold tracking-tight">
@@ -229,7 +230,7 @@ export function EditOrganizationDialog({
   open,
   onOpenChange,
 }: {
-  org: SuperOrg;
+  org: OrganizationFormTarget;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -279,7 +280,7 @@ export function EditOrganizationDialog({
     <Dialog open={open} onOpenChange={(next) => !loading && onOpenChange(next)}>
       <DialogContent className={SHEET_DIALOG_CLASS} showCloseButton={!loading}>
         <DialogHeader className="gap-1.5 text-left">
-          <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-brand">
+          <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.24em] text-brand">
             {t.superuser.editOrganization}
           </p>
           <DialogTitle className="text-2xl font-semibold tracking-tight">

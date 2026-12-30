@@ -1,23 +1,11 @@
 "use client";
 
 import { useI18n } from "@/lib/i18n/I18nProvider";
+import "mapbox-gl/dist/mapbox-gl.css";
 import type mapboxgl from "mapbox-gl";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { MapContext, type MapContextType } from "./mapContext";
 import { mapPool } from "./mapPool";
-
-type MapContextType = {
-  map: mapboxgl.Map | null;
-  isLoaded: boolean;
-};
-
-const MapContext = createContext<MapContextType>({
-  map: null,
-  isLoaded: false,
-});
-
-export function useMapInstance() {
-  return useContext(MapContext);
-}
 
 export function MapboxProvider({ children }: { children: React.ReactNode }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -32,6 +20,9 @@ export function MapboxProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!containerRef.current) return;
+
+    const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+    if (token) mapPool.init(token);
 
     // ✅ Pega do pool em vez de criar novo
     const { map, isNew } = mapPool.acquire(containerRef.current);

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { AddressViewMap } from "@/features/map/components/AddressViewMap";
+import { LazyAddressViewMap } from "@/features/map/components/LazyAddressViewMap";
 import { getServerDictionary, getServerLocale } from "@/lib/i18n/server";
 import { getUniquePerson } from "@/server/users";
 import type { Address } from "@prisma/client";
@@ -223,7 +223,7 @@ export default async function AddressDetailsScreen({
             aria-label={t.addresses.addressMapAria}
             className="w-full overflow-hidden rounded-2xl"
           >
-            <AddressViewMap
+            <LazyAddressViewMap
               latitude={Number(address.latitude)}
               longitude={Number(address.longitude)}
             />

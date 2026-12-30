@@ -91,8 +91,12 @@ export default withPWA({
       {
         // Health check do modo offline: nunca pode vir do cache, senão
         // o app acha que está online quando a rede caiu.
+        // options: {} é necessário para que o next-pwa injete o
+        // handlerDidError (via self.fallback) e, offline, retorne uma
+        // resposta em vez de lançar uma rejeição não capturada no Service Worker.
         urlPattern: /\/api\/health(\?.*)?$/i,
         handler: "NetworkOnly",
+        options: {},
       },
       {
         // Páginas visitadas — NetworkFirst para abrir offline a última versão
@@ -157,8 +161,12 @@ export default withPWA({
       },
       {
         // Telemetria Mapbox — nunca bloqueia navegação offline
+        // options: {} para que o next-pwa injete handlerDidError (via
+        // self.fallback) e, offline, retorne uma resposta em vez de lançar
+        // uma rejeição não capturada no Service Worker.
         urlPattern: /^https:\/\/events\.mapbox\.com\/.*/i,
         handler: "NetworkOnly",
+        options: {},
       },
     ],
   },

@@ -7,10 +7,16 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 
+// ✅ Sessão única por request: evita chamadas duplicadas de getSession nos
+// componentes de servidor (layout, i18n, guards e páginas).
+const getSession = cache(async () => {
+  const reqHeaders = await headers();
+  return auth.api.getSession({ headers: reqHeaders });
+});
+
 // ✅ Idioma persistido do usuário no banco (fallback quando não há cookie)
 export const getUserLanguage = cache(async (): Promise<Locale | null> => {
-  const reqHeaders = await headers();
-  const session = await auth.api.getSession({ headers: reqHeaders });
+  const session = await getSession();
   if (!session) return null;
 
   const user = await prisma.user.findUnique({
@@ -22,9 +28,7 @@ export const getUserLanguage = cache(async (): Promise<Locale | null> => {
 });
 
 export const getCurrentUser = cache(async () => {
-  const reqHeaders = await headers();
-
-  const session = await auth.api.getSession({ headers: reqHeaders });
+  const session = await getSession();
   if (!session) return null;
 
   const currentUser = await prisma.user.findUnique({

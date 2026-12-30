@@ -2,6 +2,7 @@
 
 import { getCardColor } from "@/features/cards/utils/cardColors";
 import { useI18n } from "@/lib/i18n/I18nProvider";
+import "mapbox-gl/dist/mapbox-gl.css";
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
 import { CardGroupedLayer, type GroupedAddress } from "../layers/CardGroupedLayer";

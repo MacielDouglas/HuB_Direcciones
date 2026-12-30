@@ -9,12 +9,11 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { ADDRESS_TYPE_OPTIONS } from "@/features/addresses/domain/constants/address.constants";
-import { LazyMapboxProvider } from "@/features/map/core/LazyMapboxProvider";
-import { SelectableAddressesLayer } from "@/features/map/layers/SelectableAddressesLayer";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, ChevronDown, Lock, MapPin, Pencil, X } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -22,6 +21,17 @@ import { toast } from "sonner";
 import { updateCardAction } from "../../application/card.actions";
 import { type EditCardInput, editCardSchema } from "../../domain/card.schema";
 import { sortAddressesByProximity } from "../../utils/sortAddressesByProximity";
+
+const SelectableAddressesMap = dynamic(
+  () =>
+    import("@/features/map/components/SelectableAddressesMap").then(
+      (m) => m.SelectableAddressesMap,
+    ),
+  {
+    ssr: false,
+    loading: () => <div className="h-full w-full animate-pulse bg-muted" aria-hidden="true" />,
+  },
+);
 
 export type CardEditAddress = {
   id: string;
@@ -174,13 +184,12 @@ export function CardEditModal({
 
           {/* Mapa */}
           <div className="h-52 w-full overflow-hidden border-b border-border">
-            <LazyMapboxProvider className="h-52">
-              <SelectableAddressesLayer
-                addresses={mapAddresses}
-                selectedIds={selectedIds}
-                onToggle={toggle}
-              />
-            </LazyMapboxProvider>
+            <SelectableAddressesMap
+              className="h-52"
+              addresses={mapAddresses}
+              selectedIds={selectedIds}
+              onToggle={toggle}
+            />
           </div>
 
           {/* Conteúdo rolável */}

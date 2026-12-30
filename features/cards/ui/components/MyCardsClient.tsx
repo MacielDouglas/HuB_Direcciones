@@ -9,11 +9,15 @@ import { OfflineSyncButton } from "@/features/pwa/ui/OfflineSyncButton";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import type { AddressInviteDto } from "@/server/address/address.action";
 import { fetchAddressWithUsers } from "@/server/address/address.action";
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { AddressDetailModal } from "./AddressDetailModal";
 import { MyCardsListView } from "./MyCardsListView";
-import { MyCardsMapModal } from "./MyCardsMapModal";
+
+const MyCardsMapModal = dynamic(() => import("./MyCardsMapModal").then((m) => m.MyCardsMapModal), {
+  ssr: false,
+});
 
 type CardAddress = {
   id: string;

@@ -39,10 +39,14 @@ import {
   UserRoundX,
   X,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Suspense, use, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { AddressMapModal } from "./AddressMapModal";
+
+const AddressMapModal = dynamic(() => import("./AddressMapModal").then((m) => m.AddressMapModal), {
+  ssr: false,
+});
 
 function formatDate(date: Date | string, locale: string) {
   return new Intl.DateTimeFormat(locale === "pt" ? "pt-BR" : "es-419", {

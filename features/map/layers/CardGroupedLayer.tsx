@@ -2,7 +2,7 @@
 
 import mapboxgl from "mapbox-gl";
 import { useEffect, useRef } from "react";
-import { useMapInstance } from "../core/MapboxProvider";
+import { useMapInstance } from "../core/mapContext";
 
 export type GroupedAddress = {
   id: string;

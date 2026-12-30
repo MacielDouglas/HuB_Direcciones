@@ -6,6 +6,9 @@ import {
   accessTokenSchema,
   isAccessTokenExpired,
 } from "@/features/invitations/domain/access-token";
+import { superuserTokenIdSchema } from "@/features/superuser/domain/organization-admin.schema";
+import type { Paginated } from "@/features/superuser/types/superadmin.types";
+import type { RawOwnerOnboardingToken } from "@/features/superuser/utils/ownerToken";
 import { getServerDictionary } from "@/lib/i18n/server";
 import { prisma } from "@/lib/prisma";
 import { checkRateLimit } from "@/lib/rate-limit";
@@ -79,17 +82,14 @@ export async function applyInviteTokenAction(token: string, opts?: { skipRateLim
 }
 
 // ── Gera token de onboarding (owner) — apenas Super User ────────
+// Vários tokens ativos podem coexistir; cada um é de uso único e expira em 72h.
 export async function createOwnerOnboardingTokenAction() {
   const currentUser = await requireSuperUser();
+  const t = await getServerDictionary();
 
-  await prisma.inviteToken.updateMany({
-    where: {
-      type: "OWNER_ONBOARDING",
-      usedAt: null,
-      expiresAt: { gt: new Date() },
-    },
-    data: { expiresAt: new Date() },
-  });
+  if (!checkRateLimit(`superuser:create-token:${currentUser.user.id}`, { max: 30 })) {
+    throw new Error(t.invitations.tooManyAttempts);
+  }
 
   const token = await prisma.inviteToken.create({
     data: {
@@ -102,8 +102,38 @@ export async function createOwnerOnboardingTokenAction() {
   });
 
   revalidatePath("/super/admin");
+  revalidatePath("/super/admin/tokens");
   revalidatePath("/");
   return token;
+}
+
+// ── Revoga token de onboarding ainda não usado — apenas Super User ──
+export async function revokeOwnerOnboardingTokenAction(tokenId: string) {
+  const currentUser = await requireSuperUser();
+  const t = await getServerDictionary();
+
+  const parsed = superuserTokenIdSchema.safeParse(tokenId);
+  if (!parsed.success) throw new Error(t.superuser.ownerTokens.notFound);
+
+  if (!checkRateLimit(`superuser:revoke-token:${currentUser.user.id}`, { max: 40 })) {
+    throw new Error(t.invitations.tooManyAttempts);
+  }
+
+  const token = await prisma.inviteToken.findFirst({
+    where: { id: parsed.data, type: "OWNER_ONBOARDING" },
+    select: { id: true, usedAt: true },
+  });
+  if (!token) throw new Error(t.superuser.ownerTokens.notFound);
+  if (token.usedAt) throw new Error(t.superuser.ownerTokens.alreadyUsed);
+
+  await prisma.inviteToken.update({
+    where: { id: token.id },
+    data: { expiresAt: new Date() },
+  });
+
+  revalidatePath("/super/admin");
+  revalidatePath("/super/admin/tokens");
+  return { success: true };
 }
 
 // ── Cria organização usando token de onboarding (owner) ────────
@@ -192,18 +222,45 @@ export async function redeemWelcomeTokenAction(data: {
 }
 
 // ── Lista tokens de onboarding — apenas Super User ─────────────
-export async function getOwnerOnboardingTokensAction() {
+export async function getOwnerOnboardingTokensAction({
+  cursor,
+  limit = 20,
+}: { cursor?: string; limit?: number }): Promise<Paginated<RawOwnerOnboardingToken>> {
   await requireSuperUser();
 
-  return prisma.inviteToken.findMany({
-    where: { type: "OWNER_ONBOARDING" },
+  let cursorFilter: Record<string, unknown> = {};
+  if (cursor) {
+    const decoded = Buffer.from(cursor, "base64url").toString("utf-8");
+    const [createdAt, id] = decoded.split("|");
+    cursorFilter = {
+      OR: [
+        { createdAt: { lt: new Date(createdAt) } },
+        { createdAt: new Date(createdAt), id: { lt: id } },
+      ],
+    };
+  }
+
+  const tokens = await prisma.inviteToken.findMany({
+    where: { ...cursorFilter, type: "OWNER_ONBOARDING" },
     include: {
       createdBy: { select: { name: true } },
       usedBy: { select: { name: true, user: { select: { email: true } } } },
     },
-    orderBy: { createdAt: "desc" },
-    take: 20,
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    take: limit + 1,
   });
+
+  const hasMore = tokens.length > limit;
+  const items = hasMore ? tokens.slice(0, -1) : tokens;
+  let nextCursor: string | null = null;
+  if (hasMore && items.length > 0) {
+    const last = items[items.length - 1];
+    nextCursor = Buffer.from(`${last.createdAt.toISOString()}|${last.id}`, "utf-8").toString(
+      "base64url",
+    );
+  }
+
+  return { items, nextCursor, hasMore };
 }
 
 // ── Lista tokens da org — apenas admin/owner ────────────────────

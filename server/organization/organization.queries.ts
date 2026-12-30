@@ -1,10 +1,12 @@
 import { getOrganizationBySlugService } from "@/domains/organization/services/getOrganizationBySlug";
 import { listOrganizationsService } from "@/domains/organization/services/listOrganizations";
+import { cache } from "react";
 
-export async function getOrganizations() {
+/** Memoizado por request: layouts e páginas do tenant consultam o mesmo slug. */
+export const getOrganizations = cache(async () => {
   return listOrganizationsService();
-}
+});
 
-export async function getOrganizationBySlug(slug: string) {
+export const getOrganizationBySlug = cache(async (slug: string) => {
   return getOrganizationBySlugService(slug);
-}
+});

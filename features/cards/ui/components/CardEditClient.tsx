@@ -3,18 +3,28 @@
 import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, MapPin } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useMemo, useTransition } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { LazyMapboxProvider } from "@/features/map/core/LazyMapboxProvider";
-import { SelectableAddressesLayer } from "@/features/map/layers/SelectableAddressesLayer";
 import { useI18n } from "@/lib/i18n/I18nProvider";
 import { updateCardAction } from "../../application/card.actions";
 import { type EditCardInput, editCardSchema } from "../../domain/card.schema";
 import { sortAddressesByProximity } from "../../utils/sortAddressesByProximity";
+
+const SelectableAddressesMap = dynamic(
+  () =>
+    import("@/features/map/components/SelectableAddressesMap").then(
+      (m) => m.SelectableAddressesMap,
+    ),
+  {
+    ssr: false,
+    loading: () => <div className="h-full w-full animate-pulse bg-muted" aria-hidden="true" />,
+  },
+);
 
 type Address = {
   id: string;
@@ -110,13 +120,12 @@ export function CardEditClient({
     <div className="flex flex-col">
       {/* Mapa no topo */}
       <div className="h-72 w-full overflow-hidden shadow-md sm:h-80">
-        <LazyMapboxProvider className="h-72 sm:h-80">
-          <SelectableAddressesLayer
-            addresses={allForMap}
-            selectedIds={selectedIds}
-            onToggle={toggle}
-          />
-        </LazyMapboxProvider>
+        <SelectableAddressesMap
+          className="h-72 sm:h-80"
+          addresses={allForMap}
+          selectedIds={selectedIds}
+          onToggle={toggle}
+        />
       </div>
 
       {/* Área de conteúdo — rolagem única da página */}

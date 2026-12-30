@@ -12,10 +12,11 @@ type Props = {
 export default async function TenantLayout({ children, params }: Props) {
   const { organizationSlug } = await params;
 
-  const data = await getCurrentUser();
+  const [data, organization] = await Promise.all([
+    getCurrentUser(),
+    getOrganizationBySlug(organizationSlug),
+  ]);
   if (!data) redirect("/login");
-
-  const organization = await getOrganizationBySlug(organizationSlug);
   if (!organization) notFound();
 
   const isSuperUser = data.isSuperUser;
