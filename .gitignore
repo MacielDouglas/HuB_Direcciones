@@ -46,6 +46,7 @@ yarn-error.log*
 # opencode skills (cache local de skills instaladas)
 .agents/
 skills-lock.json
+.github/skills/impeccable/scripts/
 
 # arquivos temporários
 scratch-test.tsx
