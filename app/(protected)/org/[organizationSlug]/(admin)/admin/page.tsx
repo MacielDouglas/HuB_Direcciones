@@ -122,7 +122,7 @@ export default async function AdminPage({ params }: Props) {
             />
             {isOwner && (
               <AdminAction
-                href={`/org/${slug}/admin/reunioes`}
+                href={`/org/${slug}/admin/reuniones`}
                 icon={<UsersRound className="size-5 text-brand" aria-hidden="true" />}
                 title={t.admin.meetings}
                 titleAlt={tAlt.admin.meetings}

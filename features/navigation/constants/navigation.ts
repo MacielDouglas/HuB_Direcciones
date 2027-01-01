@@ -87,10 +87,10 @@ export const navigationMenu: NavigationItem[] = [
     icon: CalendarDays,
   },
   {
-    id: "reunioes",
+    id: "reuniones",
     name: "Reuniões",
     label: "meetingsLabel",
-    href: "/reunioes",
+    href: "/reuniones",
     icon: UserRoundGroup,
     accent: "meeting",
   },

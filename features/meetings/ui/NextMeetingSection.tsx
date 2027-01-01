@@ -149,9 +149,9 @@ export function NextMeetingSection({
   );
 
   return (
-    <section aria-labelledby="home-reunioes">
+    <section aria-labelledby="home-reuniones">
       <h2
-        id="home-reunioes"
+        id="home-reuniones"
         className="flex items-center gap-2 text-base font-semibold text-foreground"
       >
         <UserRoundGroup className="size-4 text-meeting" aria-hidden="true" />
@@ -303,7 +303,7 @@ export function NextMeetingSection({
 
                   <div className="mt-2 border-t border-border px-4 py-4">
                     <Link
-                      href={`/org/${organizationSlug}/reunioes`}
+                      href={`/org/${organizationSlug}/reuniones`}
                       onClick={() => setOpen(false)}
                       className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-meeting px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-meeting/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-meeting"
                     >

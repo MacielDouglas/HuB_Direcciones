@@ -47,8 +47,8 @@ export function BottomTabBar({ orgSlug }: BottomTabBarProps) {
         accent: "brand",
       },
       {
-        id: "reunioes",
-        href: "/reunioes",
+        id: "reuniones",
+        href: "/reuniones",
         label: t.navigation.meetingsLabel,
         Icon: UserRoundGroup,
         accent: "meeting",
