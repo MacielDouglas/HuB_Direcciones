@@ -38,28 +38,28 @@ export const navigationMenu: NavigationItem[] = [
     id: "my-cards", // ← era "cards", renomeado
     name: "Mis Tarjetas",
     label: "myCardsLabel",
-    href: "/my-cards",
+    href: "/direcciones/my-cards",
     icon: CreditCard,
   },
   {
     id: "addresses",
     name: "Direcciones",
     label: "addressesLabel",
-    href: "/addresses",
+    href: "/direcciones/addresses",
     icon: MapPin,
     children: [
       {
         id: "addresses-new",
         name: "Nueva Dirección",
         label: "newAddress",
-        href: "/addresses/new",
+        href: "/direcciones/addresses/new",
         icon: Plus,
       },
       {
         id: "addresses-locate",
         name: "Todas las Direcciones",
         label: "allAddresses",
-        href: "/addresses",
+        href: "/direcciones/addresses",
         icon: Search,
       },
     ],
@@ -75,7 +75,7 @@ export const navigationMenu: NavigationItem[] = [
     id: "busqueda",
     name: "Busqueda",
     label: "surveyLabel",
-    href: "/surveys",
+    href: "/direcciones/surveys",
     icon: ScanSearch,
   },
 
@@ -83,7 +83,7 @@ export const navigationMenu: NavigationItem[] = [
     id: "agenda",
     name: "Cronograma",
     label: "agendaLabel",
-    href: "/agenda",
+    href: "/direcciones/agenda",
     icon: CalendarDays,
   },
   {

@@ -63,7 +63,7 @@ export async function HomeDashboard({
 
           {cardCount > 0 ? (
             <Link
-              href={`/org/${organizationSlug}/my-cards`}
+              href={`/org/${organizationSlug}/direcciones/my-cards`}
               className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card p-5 transition-colors hover:bg-muted active:scale-[0.99]"
             >
               <div className="min-w-0">
@@ -96,7 +96,7 @@ export async function HomeDashboard({
               <h3 className="text-sm font-semibold text-foreground">{t.home.noCardsTitle}</h3>
               <p className="mt-1 text-sm text-foreground/70">{t.home.noCardsDescription}</p>
               <Link
-                href={`/org/${organizationSlug}/my-cards`}
+                href={`/org/${organizationSlug}/direcciones/my-cards`}
                 className="mt-4 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand/90 active:scale-[0.99]"
               >
                 <Plus className="size-4" aria-hidden="true" />
@@ -108,7 +108,7 @@ export async function HomeDashboard({
 
         {/* 2 — Cadastrar um novo endereço */}
         <Link
-          href={`/org/${organizationSlug}/addresses/new`}
+          href={`/org/${organizationSlug}/direcciones/addresses/new`}
           className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand px-5 py-3.5 text-sm font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <Plus className="size-4" aria-hidden="true" />
@@ -126,7 +126,7 @@ export async function HomeDashboard({
               {t.home.todayAgenda}
             </h2>
             <Link
-              href={`/org/${organizationSlug}/agenda`}
+              href={`/org/${organizationSlug}/direcciones/agenda`}
               className="inline-flex min-h-11 items-center text-sm font-medium text-brand transition-colors hover:text-brand-muted"
             >
               {t.agenda.title}
@@ -144,7 +144,7 @@ export async function HomeDashboard({
                   return (
                     <li key={event.id}>
                       <Link
-                        href={`/org/${organizationSlug}/agenda#event-${event.id}`}
+                        href={`/org/${organizationSlug}/direcciones/agenda#event-${event.id}`}
                         className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-2.5 transition-colors hover:bg-surface-subtle-light dark:hover:bg-surface-subtle-dark"
                       >
                         <div className="flex h-9 min-w-9 flex-col items-center justify-center rounded-lg bg-brand px-2 text-brand-foreground">
@@ -171,7 +171,7 @@ export async function HomeDashboard({
               </ul>
               {hiddenEventsCount > 0 ? (
                 <Link
-                  href={`/org/${organizationSlug}/agenda`}
+                  href={`/org/${organizationSlug}/direcciones/agenda`}
                   className="mt-2 inline-flex min-h-11 w-full items-center justify-center text-sm font-medium text-brand transition-colors hover:text-brand-muted"
                 >
                   {t.home.viewAgenda}
@@ -183,7 +183,7 @@ export async function HomeDashboard({
               <CalendarDays className="size-8 text-foreground/60 mx-auto mb-3" aria-hidden="true" />
               <p className="text-sm text-foreground/70">{t.home.noEventsToday}</p>
               <Link
-                href={`/org/${organizationSlug}/agenda`}
+                href={`/org/${organizationSlug}/direcciones/agenda`}
                 className="mt-1.5 inline-flex min-h-11 items-center text-sm font-medium text-brand transition-colors hover:text-brand-muted"
               >
                 {t.home.viewAgenda}

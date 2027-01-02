@@ -40,10 +40,6 @@ export function MemberRowActions({ organizationId, person, ownerCount }: MemberR
   const isOwner = person.role === "owner";
   const isLastOwner = isOwner && ownerCount <= 1;
 
-  async function promote() {
-    setPending("promote");
-  }
-
   async function confirmPending() {
     if (!pending) return;
     const action = pending;
