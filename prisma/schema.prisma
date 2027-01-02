@@ -91,6 +91,9 @@ model Person {
   inviteTokensUsed    InviteToken[] @relation("InviteTokensUsed")
   inviteTokens        InviteToken[] @relation("InviteTokenPerson")
 
+  // Meeting
+  meetingDesignations MeetingUserDesignation[]
+
   @@index([organizationId])
   @@map("person")
 }
@@ -313,8 +316,10 @@ model Organization {
 
   inviteTokens InviteToken[]
 
-  meetingConnection  MeetingConnection?
-  meetingWeekPrograms MeetingWeekProgram[]
+  meetingConnection       MeetingConnection?
+  meetingWeekPrograms     MeetingWeekProgram[]
+  meetingSettings         MeetingSettings?
+  meetingUserDesignations MeetingUserDesignation[]
 
   @@map("organization")
 }
@@ -494,4 +499,35 @@ model MeetingWeekProgram {
 
   @@unique([organizationId, weekStart])
   @@map("meeting_week_program")
+}
+
+// Configurações locais do módulo Meeting: uma por organização.
+model MeetingSettings {
+  id             String   @id @default(uuid())
+  organizationId String   @unique
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  midweekDay     Int      @default(3)
+  midweekTime    String   @default("19:30")
+  weekendDay     Int      @default(0)
+  weekendTime    String   @default("09:00")
+  cleaningMethods String[] @default(["groups", "sectors"])
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("meeting_settings")
+}
+
+// Designações de reunião atribuídas a usuários vinculados à organização.
+model MeetingUserDesignation {
+  id             String   @id @default(uuid())
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  personId       String
+  person         Person   @relation(fields: [personId], references: [id], onDelete: Cascade)
+  designation    String
+  createdAt      DateTime @default(now())
+
+  @@unique([personId, designation])
+  @@index([organizationId])
+  @@map("meeting_user_designation")
 }

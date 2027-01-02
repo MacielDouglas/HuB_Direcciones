@@ -1,3 +1,4 @@
+import { meetingSettingsPath } from "@/features/meetings/utils/meeting-routes";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { getServerLocale } from "@/lib/i18n/server";
 import { getCurrentUser } from "@/server/users";
@@ -7,6 +8,7 @@ import {
   CreditCard,
   KeyRound,
   Plus,
+  Settings,
   ShieldCheck,
   Type,
   UserPlus,
@@ -131,6 +133,15 @@ export default async function AdminPage({ params }: Props) {
                 cta={t.admin.open}
               />
             )}
+            <AdminAction
+              href={meetingSettingsPath(slug)}
+              icon={<Settings className="size-5 text-brand" aria-hidden="true" />}
+              title={t.admin.meetingSettings}
+              titleAlt={tAlt.admin.meetingSettings}
+              description={t.admin.meetingSettingsDescription}
+              descriptionAlt={tAlt.admin.meetingSettingsDescription}
+              cta={t.admin.open}
+            />
             {isOwner && (
               <AdminAction
                 href={`/org/${slug}/admin/organizations`}

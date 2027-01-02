@@ -59,6 +59,22 @@ export function formatShortDay(iso: string, locale: MeetingLocale): string {
   return `${date.getDate()} ${shortMonth(date, locale)}`;
 }
 
+/** Data/hora fixas de Brasília para o selo "Atualizado em". */
+export function formatSettingsUpdatedAt(iso: string, locale: MeetingLocale): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat(locale === "es" ? "es-419" : "pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "America/Sao_Paulo",
+  })
+    .format(date)
+    .replace(/\./g, "");
+}
+
 /** Data curta numérica (ex.: "15/10"). */
 export function formatShortNumeric(iso: string): string {
   const date = parseDay(iso);

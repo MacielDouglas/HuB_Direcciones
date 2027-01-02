@@ -46,6 +46,7 @@ export type I18nDictionary = {
       profile: string;
       cardEdit: string;
       meetings: string;
+      meetingSettings: string;
       surveyMap: string;
       cardForm: string;
       people: string;
@@ -717,6 +718,8 @@ export type I18nDictionary = {
     agendaDescription: string;
     meetings: string;
     meetingsDescription: string;
+    meetingSettings: string;
+    meetingSettingsDescription: string;
     invitations: string;
     invitationsDescription: string;
     gestaoTitle: string;
@@ -1007,6 +1010,80 @@ export type I18nDictionary = {
     removeConfirm: string;
     connectionRemoved: string;
     genericError: string;
+  };
+  meetingSettings: {
+    eyebrow: string;
+    badge: string;
+    title: string;
+    description: string;
+    open: string;
+    tabsAriaLabel: string;
+    tabs: {
+      meetings: string;
+      cleaning: string;
+      designations: string;
+    };
+    savedBadge: string;
+    unsavedBadge: string;
+    updatedAt: string;
+    neverSaved: string;
+    scheduleEyebrow: string;
+    scheduleTitle: string;
+    scheduleHint: string;
+    midweekLabel: string;
+    weekendLabel: string;
+    dayLabel: string;
+    timeLabel: string;
+    cleaningEyebrow: string;
+    cleaningTitle: string;
+    cleaningHint: string;
+    cleaningSelectedCount: string;
+    cleaningMinError: string;
+    timeInvalid: string;
+    cleaningMethods: {
+      groups: string;
+      sectors: string;
+      weekly: string;
+    };
+    cleaningMethodDescriptions: {
+      groups: string;
+      sectors: string;
+      weekly: string;
+    };
+    designationsEyebrow: string;
+    designationsTitle: string;
+    designationsHint: string;
+    designationsLabels: {
+      president: string;
+      speaker: string;
+      reader: string;
+      sound: string;
+      video: string;
+      attendant: string;
+      cleaning: string;
+    };
+    membersCount: string;
+    searchLabel: string;
+    searchPlaceholder: string;
+    clearSearch: string;
+    noSearchResults: string;
+    noMembersTitle: string;
+    noMembersDescription: string;
+    memberDesignationsAria: string;
+    save: string;
+    saving: string;
+    saved: string;
+    unsavedChanges: string;
+    allSaved: string;
+    discard: string;
+    loadErrorTitle: string;
+    loadErrorDescription: string;
+    retry: string;
+    errors: {
+      invalid: string;
+      forbidden: string;
+      error: string;
+    };
   };
   superuser: {
     panelTitle: string;

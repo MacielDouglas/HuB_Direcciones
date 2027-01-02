@@ -5,12 +5,15 @@ import {
 } from "@/features/meetings/application/meeting.service";
 import { MeetingRetryButton } from "@/features/meetings/ui/MeetingRetryButton";
 import { MeetingWeekView } from "@/features/meetings/ui/MeetingWeekView";
+import { meetingSettingsPath } from "@/features/meetings/utils/meeting-routes";
 import { OfflineSyncButton } from "@/features/pwa/ui/OfflineSyncButton";
+import { canAccess } from "@/lib/autorize";
 import { getServerDictionary, getServerLocale } from "@/lib/i18n/server";
 import { getOrganizationBySlug } from "@/server/organization/organization.queries";
 import { getCurrentUser } from "@/server/users";
-import { CalendarX, TriangleAlert } from "lucide-react";
+import { CalendarX, Settings, TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,6 +39,9 @@ export default async function ReunioesPage({ params, searchParams }: Props) {
   const organization = await getOrganizationBySlug(organizationSlug);
   if (!organization) notFound();
 
+  const role = session.isSuperUser ? "superuser" : (session.memberRole?.role ?? null);
+  const canConfigure = Boolean(role && canAccess(role, "admin"));
+
   const state = await getCurrentWeekProgram(organization.id);
   const weeks =
     state.connected && !("error" in state) ? await listMeetingWeeks(organization.id) : [];
@@ -59,7 +65,18 @@ export default async function ReunioesPage({ params, searchParams }: Props) {
           </h1>
           <p className="mt-0.5 text-sm text-muted-foreground">{t.meetings.subtitle}</p>
         </div>
-        <OfflineSyncButton />
+        <div className="flex flex-wrap items-center gap-2">
+          {canConfigure ? (
+            <Link
+              href={meetingSettingsPath(organization.slug)}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-meeting/30 bg-card px-4 text-sm font-semibold text-meeting-text transition-colors hover:bg-meeting/5 active:scale-[0.98] focus-visible:outline-meeting-text"
+            >
+              <Settings className="size-4" aria-hidden="true" />
+              {t.meetingSettings.open}
+            </Link>
+          ) : null}
+          <OfflineSyncButton />
+        </div>
       </header>
 
       {!state.connected ? (
